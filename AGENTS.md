@@ -2,6 +2,18 @@
 
 SIDENOTE: this repo is part of a course by Ed Donner. If the student needs help, read `course/for_agents/`
 
+## Direction: this becomes the VOGO CRM
+
+Paul is working through the course to build a CRM, and later a business operating system, for his own agency, Vibe On Groove On (VOGO). Accountable is the course's starting point. The docs will be adapted to VOGO step by step as the course goes on, so don't make large changes ahead of that.
+
+When working on this project, keep VOGO in mind:
+
+- VOGO sells to software founders, often before they have a company. There are two offers: VibeOn, a fixed-price build, and GrooveOn, an ongoing fractional leadership retainer.
+- Prices are in pounds sterling.
+- The business documents, prospects and brand assets are in `/Users/paulcobley/dev/vogo`. Read them for context, but don't change them from here.
+- `vogo-saas`, in that folder, is a separate portal for VOGO's clients. This CRM is Paul's own internal tool.
+- `docs/intent.md` and the brand skill in `.claude/skills/brand/SKILL.md` now describe the VOGO CRM. Other course material still talks about Accountable. Where it differs from VOGO, point that out.
+
 ## Where to find things
 
 - `docs/intent.md`: what we're building
