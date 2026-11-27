@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOGO CRM mockup B: Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Agdasima&family=Poppins:wght@400;700;800&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #11111b; --paper: #f5f2e8; --white: #fff;
+    --lime: #c9ff3d; --pink: #ee3fca; --cyan: #54d8ff; --coral: #ff624f;
+    --lime-text: #4a7a00; --cyan-text: #0b6e8c; --coral-text: #b52519;
+    --muted: #57566a; --line: #e4e0d3; --shadow: 6px 6px 0 #11111b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Poppins, sans-serif; font-size: 14px; color: var(--ink); background: #d8d4c8; }
+  .screen { width: 1440px; height: 900px; display: flex; background: var(--paper); overflow: hidden; margin-bottom: 24px; }
+  .num { font-family: Agdasima, sans-serif; font-size: 18px; letter-spacing: .02em; }
+  .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .serif { font-family: "Source Serif 4", serif; font-style: italic; font-weight: 400; }
+
+  aside { width: 208px; flex: none; background: var(--ink); color: var(--paper); padding: 28px 0; display: flex; flex-direction: column; }
+  aside img { width: 112px; margin: 0 24px 44px; }
+  aside nav { display: flex; flex-direction: column; }
+  aside a { display: flex; align-items: center; gap: 12px; padding: 13px 24px; font-weight: 700; font-size: 14px; color: var(--paper); }
+  aside a svg { opacity: .7; }
+  aside a.active { background: var(--lime); color: var(--ink); }
+  aside a.active svg { opacity: 1; }
+
+  main { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 4px; background: var(--lime); font: 700 13px Poppins; color: var(--ink); }
+  .btn.sec { background: var(--white); }
+  .btn.ghost-ink { background: transparent; border-color: var(--paper); color: var(--paper); }
+
+  /* Ink band */
+  .band { background: var(--ink); color: var(--paper); padding: 28px 32px 24px; display: grid; grid-template-columns: 360px 1fr; gap: 40px; }
+  .band h1 { font-size: 32px; font-weight: 800; line-height: 1; }
+  .band .hello { font-size: 16px; color: #f5f2e8b8; margin: 8px 0 26px; }
+  .band .label { color: #f5f2e8b8; }
+  .stat { margin-bottom: 18px; }
+  .stat .big { font-family: Agdasima; font-size: 56px; line-height: 1; }
+  .stat .big.lime { color: var(--lime); }
+  .stat .ctx { font-size: 12px; color: #f5f2e8b8; }
+  .stats2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .stats2 .big { font-size: 40px; }
+  .stats2 .big.coral { color: var(--coral); }
+  .chartbox .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .chartbox .top h2 { font-size: 16px; font-weight: 700; }
+
+  .body { padding: 24px 32px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; flex: 1; min-height: 0; }
+  .panel { background: var(--white); border-radius: 4px; padding: 20px; }
+  .panel h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+
+  .strip { display: flex; height: 56px; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
+  .strip div { border-right: 2px solid var(--ink); display: flex; align-items: center; padding: 0 8px; font-family: Agdasima; font-size: 18px; }
+  .strip div:last-child { border-right: 0; }
+  .strip-key { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+  .strip-key .k { font-size: 12px; }
+  .strip-key .k b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+
+  .legend { display: flex; gap: 14px; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .sw { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--ink); vertical-align: -1px; margin-right: 6px; }
+
+  .todo { display: flex; flex-direction: column; gap: 8px; }
+  .todo .item { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; background: var(--paper); border-radius: 4px; }
+  .todo .item.over { background: #ffe6e2; }
+  .box { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 2px; background: var(--white); }
+  .todo .t { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .todo .r { font-size: 12px; color: var(--cyan-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 6px; border-radius: 2px; background: var(--coral); color: var(--ink); }
+  .late-date { color: var(--coral-text); }
+  .tabs { display: flex; gap: 6px; }
+  .tabs span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; background: var(--paper); }
+  .tabs span.on { background: var(--ink); color: var(--paper); }
+
+  .feed .item { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .feed .item b { font-weight: 700; }
+  .feed .item .r { color: var(--cyan-text); font-size: 12px; }
+
+  /* Pipeline */
+  .phead { display: flex; justify-content: space-between; align-items: center; padding: 28px 32px 0; }
+  .phead h1 { font-size: 32px; font-weight: 800; }
+  .chips { display: flex; gap: 12px; padding: 18px 32px; }
+  .chip { background: var(--ink); color: var(--paper); border-radius: 4px; padding: 10px 16px; display: flex; gap: 12px; align-items: baseline; }
+  .chip .label { color: #f5f2e8b8; }
+  .chip .num { font-size: 26px; }
+  .chip.lime .num { color: var(--lime); }
+  .board { flex: 1; padding: 0 32px 24px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; min-height: 0; }
+  .col { background: var(--white); border-radius: 4px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .ch { background: var(--ink); color: var(--paper); padding: 12px 14px; }
+  .ch.won { background: var(--lime); color: var(--ink); }
+  .ch.lost { background: var(--coral); color: var(--ink); }
+  .ch .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .ch .nm { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+  .ch .row .num { font-size: 22px; }
+  .ch .sub { font-family: Agdasima; font-size: 16px; opacity: .8; }
+  .cards { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+  .add { display: flex; align-items: center; justify-content: center; gap: 6px; height: 32px; border-radius: 4px; background: var(--paper); font-size: 12px; font-weight: 700; }
+  .card { background: var(--paper); border-radius: 4px; padding: 12px; }
+  .card .nm { font-weight: 700; font-size: 13px; line-height: 1.3; }
+  .card .who { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .card .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .card .row .num { font-size: 22px; }
+  .card .dt { font-family: Agdasima; font-size: 15px; color: var(--muted); }
+  .meter { height: 6px; background: #e4e0d3; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--ink); }
+  .card.late { background: #ffe6e2; }
+  .card.lost { opacity: .6; }
+  .card.drag { background: var(--white); box-shadow: var(--shadow); transform: rotate(-2deg); border: 2px solid var(--ink); }
+  .slot { height: 78px; border-radius: 4px; background: #e9f9ff; outline: 2px dashed var(--cyan-text); outline-offset: -2px; }
+</style>
+</head>
+<body>
+
+<section class="screen">
+  <aside><img src="vo-go-logo-paper.svg" alt="VO/GO"><nav id="nav1"></nav></aside>
+  <main>
+    <div class="band">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="hello">Friday 27 November. Here's how <span class="serif">sales</span> are going.</p>
+        <div class="stat"><div class="label">Expected revenue</div><div class="big lime" id="exp"></div><div class="ctx" id="expCtx"></div></div>
+        <div class="stats2">
+          <div><div class="label">Open pipeline</div><div class="big num" id="openVal"></div></div>
+          <div><div class="label">Won this month</div><div class="big num">£24,000</div></div>
+          <div><div class="label">Overdue</div><div class="big num coral">3</div></div>
+          <div><div class="label">Due this week</div><div class="big num">4</div></div>
+        </div>
+      </div>
+      <div class="chartbox">
+        <div class="top"><h2>Revenue won, last 12 months</h2><span class="label">Total £288,000</span></div>
+        <div id="line"></div>
+      </div>
+    </div>
+    <div class="body">
+      <div style="display:flex;flex-direction:column;gap:24px;min-height:0">
+        <div class="panel"><h2>Where the money is <span class="label">Value at each stage</span></h2><div id="strip"></div></div>
+        <div class="panel" style="flex:1"><h2>Deals won and lost <span class="legend"><span><i class="sw" style="background:var(--lime)"></i>Won</span><span><i class="sw" style="background:var(--coral)"></i>Lost</span></span></h2><div id="bars"></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;min-height:0">
+        <div class="panel"><h2>Follow-ups <span class="tabs"><span class="on">To do 7</span><span>Recent activity</span></span></h2><div class="todo" id="todo"></div></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section class="screen">
+  <aside><img src="vo-go-logo-paper.svg" alt="VO/GO"><nav id="nav2"></nav></aside>
+  <main>
+    <div class="phead"><h1>Pipeline</h1><div style="display:flex;gap:10px"><a class="btn sec">Filter late deals</a><a class="btn">+ Add deal</a></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="board" id="board"></div>
+  </main>
+</section>
+
+<script src="data.js"></script>
+<script>
+  nav1.innerHTML = navHtml("Dashboard");
+  nav2.innerHTML = navHtml("Pipeline");
+  exp.textContent = gbp(OPEN.expected);
+  expCtx.textContent = `From ${OPEN.count} open deals worth ${gbp(OPEN.value)}`;
+  openVal.textContent = gbpK(OPEN.value);
+
+  line.innerHTML = lineChart(MONTHS.map((m) => m.revenue), MONTHS.map((m) => m.m),
+    { w: 760, h: 300, stroke: "#c9ff3d", width: 4, fill: "#c9ff3d1f", grid: "#f5f2e81f", axis: "#f5f2e8b8", dot: "#11111b" });
+
+  // Stage strip: open value by stage, then Won.
+  const parts = STAGES.filter((s) => s.key !== "lost").map((s) => ({ ...s, ...stageTotals(s.key) }));
+  const tot = sum(parts, (p) => p.value);
+  const fills = { new: "#ffffff", qualified: "#c6f0ff", proposal: "#8fe3ff", negotiation: "#54d8ff", won: "#c9ff3d" };
+  strip.innerHTML = `<div class="strip">${parts.map((p) => `<div style="flex:${p.value};background:${fills[p.key]}">${gbpK(p.value)}</div>`).join("")}</div>
+    <div class="strip-key">${parts.map((p) => `<div class="k"><b><i class="sw" style="background:${fills[p.key]}"></i>${p.name}</b>${p.count} deals${p.open ? ` · ${gbpK(p.expected)} exp.` : ""}</div>`).join("")}</div>`;
+
+  (function () {
+    const w = 700, h = 150, pl = 28, pb = 28, pt = 10, iw = w - pl - 8, ih = h - pt - pb, max = 3;
+    let s = "";
+    for (let t = 0; t <= max; t++) {
+      const y = pt + ih - (ih * t) / max;
+      s += `<line x1="${pl}" x2="${w - 8}" y1="${y}" y2="${y}" stroke="#e4e0d3"/><text x="${pl - 10}" y="${y + 5}" text-anchor="end" font-family="Agdasima" font-size="14" fill="#57566a">${t}</text>`;
+    }
+    const gw = iw / 12, bw = 16;
+    MONTHS.forEach((m, i) => {
+      const cx = pl + gw * i + gw / 2;
+      const hw = (ih * m.won) / max, hl = (ih * m.lost) / max;
+      if (m.won) s += `<rect x="${cx - bw - 1}" y="${pt + ih - hw}" width="${bw}" height="${hw}" fill="#c9ff3d" stroke="#11111b" stroke-width="2"/>`;
+      if (m.lost) s += `<rect x="${cx + 1}" y="${pt + ih - hl}" width="${bw}" height="${hl}" fill="#ff624f" stroke="#11111b" stroke-width="2"/>`;
+      s += `<text x="${cx}" y="${h - 6}" text-anchor="middle" font-family="Poppins" font-size="11" fill="#57566a">${m.m}</text>`;
+    });
+    bars.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${s}</svg>`;
+  })();
+
+  todo.innerHTML = FOLLOWUPS.map((f) => `<div class="item ${f.overdue ? "over" : ""}"><span class="box"></span>
+    <div style="min-width:0"><div class="t">${f.text}</div><div class="r">${f.rec}</div></div>
+    <div style="text-align:right">${f.overdue ? `<span class="tag">Overdue</span><div class="num late-date" style="font-size:16px">${f.date}</div>` : `<div class="num" style="font-size:16px">${f.date}</div>`}</div></div>`).join("");
+
+  chips.innerHTML = `<div class="chip"><span class="label">Open</span><span class="num">${gbp(OPEN.value)}</span></div>
+    <div class="chip lime"><span class="label">Expected</span><span class="num">${gbp(OPEN.expected)}</span></div>
+    <div class="chip"><span class="label">Open deals</span><span class="num">${OPEN.count}</span></div>
+    <div class="chip"><span class="label">Late</span><span class="num" style="color:var(--coral)">3</span></div>`;
+
+  board.innerHTML = STAGES.map((s) => {
+    const t = stageTotals(s.key);
+    const cards = dealsAt(s.key).map((d) => `<div class="card ${d.late ? "late" : ""} ${s.key === "lost" ? "lost" : ""}">
+      <div class="nm">${d.name}</div><div class="who">${d.who}</div>
+      <div class="row"><span class="num">${gbp(d.value)}</span>${d.late ? `<span><span class="tag">Late</span> <span class="dt late-date">${d.close}</span></span>` : `<span class="dt">${d.close || "No date"}</span>`}</div>
+      ${s.open ? `<div class="meter"><i style="width:${d.prob}%"></i></div>` : ""}</div>`).join("");
+    return `<div class="col" data-k="${s.key}"><div class="ch ${s.key === "won" ? "won" : s.key === "lost" ? "lost" : ""}">
+      <div class="row"><span class="nm">${s.name}</span><span class="num">${t.count}</span></div>
+      <div class="sub">${gbp(t.value)}${s.open ? ` · ${gbpK(t.expected)} exp. · ${s.prob}%` : ""}</div></div>
+      <div class="cards"><div class="add">${ICONS.plus} Add deal</div>${cards}</div></div>`;
+  }).join("");
+  // A card mid-drag from Qualified into Proposal.
+  const prop = board.querySelector('[data-k="proposal"] .cards');
+  const slot = document.createElement("div"); slot.className = "slot";
+  prop.insertBefore(slot, prop.children[2]);
+  const moving = board.querySelectorAll('[data-k="qualified"] .card')[1];
+  moving.classList.add("drag");
+  prop.parentElement.style.position = "relative";
+  prop.parentElement.appendChild(moving);
+  Object.assign(moving.style, { position: "absolute", left: "-30px", width: "calc(100% - 4px)", top: slot.offsetTop - 12 + "px" });
+  prop.parentElement.style.overflow = "visible";
+</script>
+</body>
+</html>

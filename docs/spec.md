@@ -11,7 +11,7 @@ Each concern has the answer this spec assumes. Change the answer here if it's wr
 3. **Lime on white.** Lime is the first chart series, but a lime line on a white panel is almost invisible. *Assumed:* the revenue line chart sits on an ink panel, where lime stands out. On white panels, lime bars and shapes get a 2px ink outline.
 4. **Stage-change entries.** The intent says stage changes appear in the timeline, but an activity's type is a note, call or email. *Assumed:* a stage change is its own kind of timeline entry. The app writes it, and the user can't edit it or delete it by hand. It goes when its deal is deleted.
 5. **The main contact changes.** An activity logged on a deal also belongs to the deal's main contact. *Assumed:* the contact is fixed when the activity is logged. If the deal's main contact changes later, past activities stay on the old contact's timeline, and new ones go to the new contact.
-6. **What the funnel shows.** "How much value reaches each stage" can be read more than one way. *Assumed:* each stage's bar shows the total value of deals now at that stage or a later one, counting Won and leaving out Lost. So New's bar holds every deal that isn't Lost, and Won's bar holds only Won deals. It needs no stage history, and it narrows the way a funnel should.
+6. **What the funnel shows.** The intent asks for "a sales funnel showing how much value reaches each stage". *Decided with the chosen mockup:* the funnel is a row of six stage blocks showing the value now at each stage, its number of deals and, for open stages, its expected revenue and share of the open pipeline. It needs no stage history.
 7. **Coral means two things.** Coral is used for Lost deals and for late or overdue items. *Assumed:* late and overdue items get a coral "Late" or "Overdue" tag. Lost deals get a coral stage pill, and their cards are muted. A Lost deal is never late.
 8. **Offer colours and logos.** The brand fixes lime for VibeOn and cyan for GrooveOn, but offer types aren't in the MVP. *Assumed:* the MVP uses neither the offer colours nor the offer logos. Lime and cyan are still used, for their other jobs.
 9. **What "today" is.** *Assumed:* today is the local date of the computer the app runs on. Dates have no time zone, since there's one user on one computer.
@@ -104,12 +104,12 @@ Before anything is deleted, the app asks for the counts of linked records and sh
 **Dashboard**
 
 - **DSH-1** The dashboard is the landing page, at `/`.
-- **DSH-2** Headline figures: open pipeline value, open expected revenue, revenue won this month, and the number of overdue follow-ups.
-- **DSH-3** A line chart of revenue won each month for the last 12 months, including this month. A deal counts in the month of its close date.
-- **DSH-4** A bar chart of the number of deals won and lost each month over the same 12 months.
-- **DSH-5** A funnel of value by stage, as described in concern 6.
-- **DSH-6** Recent activity: the 10 newest activities of every kind, each linked to its contact or deal.
-- **DSH-7** Follow-ups: the overdue ones, then the upcoming ones, each with its record, its date and a control to mark it done.
+- **DSH-2** Headline figures: open pipeline value (with the number of open and late deals), open expected revenue, revenue won this month (with revenue won over the last 12 months), and the win rate.
+- **DSH-3** One chart of the last 12 months, including this month: a bar for each month's revenue won, and a line for the 3-month average (that month and the two before it, or fewer at the start). A deal counts in the month of its close date. This chart is both the bar chart and the line chart the intent asks for.
+- **DSH-4** The win rate is Won deals divided by Won plus Lost deals, counting deals whose close date is in the last 12 months. With none closed, it shows "None yet".
+- **DSH-5** Pipeline by stage, as described in concern 6.
+- **DSH-6** Recent activity: the newest activities of every kind (at least 4, as many as fit), each linked to its contact or deal, with a "See all" link that lists the 50 newest.
+- **DSH-7** Follow-ups: the overdue ones, then the upcoming ones, each with its record, its date and a control to mark it done. The overdue count shows beside its heading.
 - **DSH-8** All the figures come from one API call, `GET /api/dashboard`, computed in the backend from the current data. They change when the page loads after any change.
 
 **Organisations**
@@ -137,6 +137,7 @@ Before anything is deleted, the app asks for the counts of linked records and sh
 - **PIP-4** The totals change as soon as a card is dropped, before the server answers. If the server refuses the move, the card goes back and an error message shows.
 - **PIP-5** Each column has an "Add deal" button. Its form opens with the stage set to that column, and the new deal goes to the top of the column.
 - **PIP-6** Cards can also be moved with the keyboard (pick up with Space, move with the arrow keys, drop with Space).
+- **PIP-7** A search box above the board hides cards whose name, organisation or contact don't match. Three filter buttons, All, Late and Closing this month, do the same. The board's and the columns' totals always cover every deal, whatever is hidden. Dragging works with a filter on, and a card dropped among hidden cards goes just below the visible card above it.
 
 **Every table**
 
@@ -203,6 +204,12 @@ Lists return every record. At this size (tens to hundreds of records), searching
 
 ## Part 2: Design
 
+### Chosen mockup
+
+Paul chose **mockup C, Workbench** (`docs/mockups/mockup-c-workbench.html`, with its screenshot beside it), from three made on 27 Nov 2026. It's the densest of the three, built for using every day: a narrow icon sidebar, a "This week" column of follow-ups beside the dashboard, one chart combining revenue bars with an average line, a row of stage blocks for the pipeline, and a compact board with search and quick filters. The design below follows it. Where the mockup and this spec differ, this spec wins.
+
+Two things in the mockup are left out of the MVP: the dashboard's "Search deals" box and its "Log activity" button. Neither is in the intent, and logging an activity needs a contact or deal to log it on. The dashboard keeps "Add deal".
+
 ### Libraries
 
 These follow the tech stack's preference for popular, well-supported libraries.
@@ -222,21 +229,21 @@ These follow the tech stack's preference for popular, well-supported libraries.
 ### Layout
 
 ```
-+-----------+----------------------------------------------------+
-|  VO/GO    |  Page title                         [ + Add deal ] |
-|           |                                                    |
-| Dashboard |  +----------------------------------------------+  |
-| Pipeline  |  |                                              |  |
-| Deals     |  |   page content on paper, in white panels     |  |
-| Contacts  |  |                                              |  |
-| Organis.  |  +----------------------------------------------+  |
-|           |                                                    |
-+-----------+----------------------------------------------------+
-   ink, 232px               paper, padding 32px
++------+----------------------------------------------------------+
+|VO/GO |  Page title                               [ + Add deal ] |
+|      |                                                          |
+| [##] |  +----------------------------------------------------+  |
+| Dash |  |                                                    |  |
+| [||] |  |   page content on paper, in white panels           |  |
+| Pipe |  |                                                    |  |
+| [$]  |  +----------------------------------------------------+  |
+| ...  |                                                          |
++------+----------------------------------------------------------+
+ ink, 88px               paper, padding 24px 28px
 ```
 
-- A fixed ink sidebar, 232px wide, with `vo-go-logo-ink.svg` at the top (copied into `frontend/src/assets/`) and the five sections in this order: Dashboard, Pipeline, Deals, Contacts, Organisations. The current section is a lime block with ink text; the others are paper text.
-- The content area is paper, with white panels on it. Each page starts with its title (Poppins 800, 32px) and its main action on the right.
+- A fixed ink icon rail, 88px wide, with `vo-go-logo-paper.svg` at the top, 64px wide (copied into `frontend/src/assets/`; its letters are paper-coloured, which is what an ink background needs, although the brand skill says to use the `-ink` version). Below it are the five sections in this order: Dashboard, Pipeline, Deals, Contacts, Organisations. Each is an 18px icon with its name under it in 10px Poppins 700. The current section is a lime block with ink text; the others are paper. Each also has its full name as an accessible label.
+- The content area is paper, with white panels on it. Each page starts with its title (Poppins 800, 28px) and its main action on the right.
 - Record pages have a back link to their table above the title.
 
 ### Design tokens
@@ -259,7 +266,9 @@ Defined once as CSS custom properties in `frontend/src/styles/tokens.css`, and u
 | `--muted` | `#57566A` | Secondary text, column headings, timestamps |
 | `--line` | `#E4E0D3` | Lines between table rows and timeline entries |
 | `--radius` | `4px` | Every corner, at most |
-| `--shadow-hard` | `6px 6px 0 #11111B` | Headline figures and a card being dragged only |
+| `--lime-tint` | `#E4F9A8` | Past months' bars in the revenue chart |
+| `--closed` | `#EBE7DA` | The Won and Lost columns on the board |
+| `--shadow-hard` | `6px 6px 0 #11111B` | A card being dragged only |
 | `--border` | `2px solid #11111B` | Buttons and inputs |
 
 Spacing uses a 4px scale: 4, 8, 12, 16, 24, 32 and 48.
@@ -270,15 +279,15 @@ Rules from the brand: accents always take ink text; no lime, pink, cyan or coral
 
 | Use | Font | Size and weight |
 | --- | --- | --- |
-| Page titles | Poppins | 32px, 800 |
-| Panel titles | Poppins | 18px, 700 |
-| Body, table cells, form fields | Poppins | 14px, 400 |
-| Small labels, table headings | Poppins | 12px, 700, uppercase, 0.08em letter spacing |
-| Headline figures | Agdasima | 48px |
-| Money, dates and numbers in tables and cards | Agdasima | 18px (larger than the body, because it's narrow) |
+| Page titles | Poppins | 28px, 800 |
+| Panel titles | Poppins | 14px, 700 ("This week": 18px, 800) |
+| Body, table cells, form fields | Poppins | 13px, 400 |
+| Small labels, table headings | Poppins | 10px, 700, uppercase, 0.1em letter spacing |
+| Headline figures | Agdasima | 40px |
+| Money, dates and numbers in tables and cards | Agdasima | 17px (larger than the body, because it's narrow) |
 | One emphasised word or a tagline | Source Serif 4 italic | Matches the text around it, 400 |
 
-Agdasima is never used in form fields or in running text. Source Serif 4 is used once on the dashboard, in the line beside the title ("Here's how *sales* are going"), and nowhere else in the MVP.
+Agdasima is never used in form fields or in running text. Source Serif 4 is used once on the dashboard, in the line under the title ("Friday 27 November. The *week* at a glance."), and nowhere else in the MVP.
 
 ### Formats
 
@@ -305,59 +314,63 @@ Agdasima is never used in form fields or in running text. Source Serif 4 is used
 ### Dashboard
 
 ```
-+-------------------------------------------------------------------+
-| Dashboard                     Here's how *sales* are going        |
-|                                                                   |
-| [OPEN PIPELINE] [EXPECTED] [WON THIS MONTH] [OVERDUE FOLLOW-UPS]  |
-|  £312,000        £118,750    £24,000          5                   |
-|                                                                   |
-| +------------------------------+ +------------------------------+ |
-| | Revenue won, last 12 months  | | Deals won and lost by month  | |
-| |  (ink panel, lime line)      | |  (lime and coral bars)       | |
-| +------------------------------+ +------------------------------+ |
-|                                                                   |
-| +------------------------------+ +------------------------------+ |
-| | Pipeline funnel              | | Follow-ups                   | |
-| |  stage bars, value labels    | |  Overdue (coral) / Upcoming  | |
-| +------------------------------+ +------------------------------+ |
-|                                                                   |
-| +---------------------------------------------------------------+ |
-| | Recent activity                                               | |
-| +---------------------------------------------------------------+ |
-+-------------------------------------------------------------------+
++------+----------------------------------------------+-----------------+
+| rail | Dashboard                       [ + Add deal]| This week       |
+|      | Friday 27 November. The *week* at a glance.  |                 |
+|      | +------------------------------------------+ | OVERDUE       3 |
+|      | | OPEN      | EXPECTED | WON THIS | WIN    | | [ ] Send rev... |
+|      | | £401,500  | £166,600 | £24,000  | 72%    | | [ ] Chase ...   |
+|      | +------------------------------------------+ |                 |
+|      | +------------------------------------------+ | NEXT 7 DAYS   4 |
+|      | | Revenue won by month                     | | [ ] Intro call  |
+|      | |  lime bars + ink 3-month average line    | | [ ] Share ...   |
+|      | |                                          | |                 |
+|      | +------------------------------------------+ | RECENT ACTIVITY |
+|      | +------------------------------------------+ |  -> Moved from  |
+|      | | Pipeline by stage                        | |  (call) Disc... |
+|      | | >NEW >QUALIFIED >PROPOSAL >NEGO >WON LOST| |                 |
+|      | +------------------------------------------+ |                 |
++------+----------------------------------------------+-----------------+
+                                                       white, 380px
 ```
 
-- **Headline figures.** Four white cards in a row, each with the hard ink shadow: a small label, the figure in Agdasima 48px, and one line of context in `--muted` (such as "18 open deals" or "3 deals"). The overdue card's figure is in `--coral-text` when above zero, and clicking it scrolls to the follow-ups.
-- **Revenue line chart.** An ink panel with paper text. The line is lime, 3px, with a dot on each month and a flat lime fill under it at 15% opacity. The y-axis shows pounds (`£20k`), the x-axis shows months (`Dec`, `Jan`, ...). The tooltip gives the month, the revenue and the number of deals.
-- **Won and lost bar chart.** A white panel. Grouped bars per month: Won in lime, Lost in coral, both with a 2px ink outline. A small legend above the chart.
-- **Funnel.** A white panel. One horizontal bar per stage from New to Won, each centred and as wide as its value relative to New. Open stages are cyan with an ink outline, Won is lime. The stage name sits on the left, the value and number of deals on the right. Clicking a bar opens the pipeline.
-- **Follow-ups.** A white panel with two groups, "Overdue" and "Next 7 days". Each row has a checkbox to mark it done, the description (one line, cut short), the contact or deal it belongs to (linked), and the date, in `--coral-text` with an "Overdue" tag when it's late. When both groups are empty, it says "Nothing due this week."
-- **Recent activity.** A white panel with the 10 newest entries: an icon for the kind, the description, the record (linked) and the date. Stage changes show the new stage's pill.
+- **Headline figures.** One white panel split into four cells by `--line` dividers, with no shadow: a small label, the figure in Agdasima 40px, and one line of context in `--muted`. The cells are Open pipeline ("16 open deals, 3 late"), Expected ("Value times probability"), Won this month (with the last 12 months' total in `--lime-text`) and Win rate ("Won out of closed, last 12 months").
+- **Revenue chart.** A white panel that fills the height left over. Each month's revenue won is a bar in a pale flat lime (`#E4F9A8`) with a 2px ink outline, and this month's bar is full lime with its month label in bold. The 3-month average is a 3px ink line with white dots outlined in ink. The y-axis shows pounds (`£15k`), the x-axis months (`Dec`, `Jan`, ...). A legend sits top right. The tooltip gives the month, the revenue, the number of deals won and the average.
+- **Pipeline by stage.** A white panel with six blocks in a row. The four open stages are paper-coloured arrow shapes pointing right, each with the stage name, its value in Agdasima 24px, "5 deals · £7.9k exp." and a thin ink bar showing its share of the open pipeline. Won is a lime arrow, and Lost is a separate coral block with square corners, set a little apart. Clicking a block opens the pipeline.
+- **This week.** A white column, 380px wide, the full height of the page, on the right of the content. Its title is "This week", followed by three groups:
+  - "Overdue", with its count in `--coral-text`.
+  - "Next 7 days", with its count.
+  - "Recent activity", with a "See all" link.
+
+  Each follow-up row has a checkbox to mark it done, the description in bold, its record (linked, in `--cyan-text`) and the date, with an "Overdue" tag and the date in `--coral-text` when it's late. Recent activity rows have an icon for the kind, the description, the record and the date. If there are no follow-ups, the column says "Nothing due this week." The column scrolls on its own when it's too long.
 
 ### Pipeline
 
 ```
-+---------------------------------------------------------------------------+
-| Pipeline          Open: £312,000 · Expected £118,750                      |
-|                                                                           |
-| NEW 6        QUALIFIED 5   PROPOSAL 4   NEGOTIATION 3  WON 7     LOST 5   |
-| £58k · £5.8k £71k · £17.8k ...                         £140k     £62k     |
-| [+ Add deal] [+ Add deal]  ...                                            |
-| +---------+  +---------+   +---------+  +---------+    +-------+ +------+ |
-| | MVP     |  |         |   |         |  |         |    |       | |      | |
-| | build   |  |         |   |         |  |         |    |       | |      | |
-| | Lumen   |  |         |   |         |  |         |    |       | |      | |
-| | £18,000 |  |         |   |         |  |         |    |       | |      | |
-| | 12 Dec  |  |         |   |         |  |         |    |       | |      | |
-| +---------+  +---------+   +---------+  +---------+    +-------+ +------+ |
-+---------------------------------------------------------------------------+
++------+-------------------------------------------------------------------+
+| rail | Pipeline  OPEN £401,500  EXPECTED £166,600                        |
+|      |                [Search deals] [All|Late|Closing this month] [+Add]|
+|      | +--------+ +--------+ +--------+ +--------+ +------+ +------+     |
+|      | |NEW    5| |QUALIF 4| |PROPOS 4| |NEGOT  3| |WON  4| |LOST 3|     |
+|      | |£78,500 | |£111,500| |£111,000| |£100,500| |£75k  | |£70k  |     |
+|      | |=====   | |======  | |======  | |=====   | |      | |      |     |
+|      | |MVP build £18,000| ...                    grey     grey         |
+|      | |Fernwood   12 Jan| ...                                           |
+|      | |+ Add deal       |                                               |
++------+-------------------------------------------------------------------+
 ```
 
-- The board fills the content area's width, and each column scrolls on its own when its cards don't fit. At 1280px wide, the six columns are about 160px each.
-- Columns are paper-coloured strips on the paper page, separated by 12px gaps. The header has the stage name in the small-label style, the count, and the column's total value and expected revenue in Agdasima. Won's header has a lime pill; Lost's has a coral pill. The board's open totals sit beside the page title.
-- **Cards** are white, 4px corners, no outline. They show the deal name (Poppins 700, two lines at most), the organisation or contact in `--muted`, the value in Agdasima, the close date and the probability. A late card has a coral "Late" tag and its date in `--coral-text`. Lost cards are shown at 60% opacity, except when hovered.
-- **Dragging.** The picked-up card tilts by 2 degrees and gets the hard ink shadow. A placeholder in the column shows where it will land, and the column under the pointer gets a 2px cyan outline. Clicking a card without dragging opens the deal.
-- "Add deal" is a small secondary button under each column's header.
+- The board fills the content area's width and height. Each column scrolls on its own when its cards don't fit. The four open columns share the width equally, and Won and Lost are a little narrower (0.85 of an open column).
+- Open columns are white panels and Won and Lost are greyed back (`#EBE7DA`), separated by 10px gaps.
+- An open column's header has:
+  - the stage name in the small-label style, with the count in a paper chip;
+  - the column's total value in Agdasima 22px, followed by "· £7,850 exp." in `--muted`;
+  - a thin cyan bar showing the column's share of the open pipeline.
+- Won's and Lost's headers have a lime or coral pill, the count and the total value.
+- The board's open totals sit beside the page title. The search box, the All / Late / Closing this month filter buttons (one control, with the selected one in ink) and "Add deal" sit on the right (PIP-7).
+- **Cards** are compact, paper-coloured in open columns and white in Won and Lost, with 4px corners and no outline. The top line has the deal name (Poppins 700, wrapping to two lines at most) with the value in Agdasima on the right. The second line has the organisation, or the contact if there's no organisation, in `--muted`, with the close date on the right. A late card shows a coral "Late" tag before its date, and the date is in `--coral-text`. Lost cards are shown at 60% opacity, except when hovered. The probability isn't on the card, since it's normally the stage's usual figure; it shows in the deal's tooltip and on its page.
+- **Dragging.** The picked-up card turns white, tilts by 1.5 degrees and gets the hard ink shadow. A pale cyan placeholder with a dashed `--cyan-text` outline shows where it will land. Clicking a card without dragging opens the deal.
+- "Add deal" is a plain text row with a plus icon at the foot of each column's cards.
 
 ### Tables and record pages
 
