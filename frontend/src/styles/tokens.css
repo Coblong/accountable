@@ -1,0 +1,35 @@
+/* Design tokens from docs/spec.md. The only colours used in the app. */
+:root {
+  --ink: #11111b;
+  --paper: #f5f2e8;
+  --white: #ffffff;
+  --lime: #c9ff3d;
+  --pink: #ee3fca;
+  --cyan: #54d8ff;
+  --coral: #ff624f;
+  --lime-text: #4a7a00;
+  --pink-text: #b8158f;
+  --cyan-text: #0b6e8c;
+  --coral-text: #b52519;
+  --muted: #57566a;
+  --line: #e4e0d3;
+  --radius: 4px;
+  --lime-tint: #e4f9a8;
+  --cyan-tint: #e9f9ff;
+  --closed: #ebe7da;
+  --backdrop: rgb(17 17 27 / 50%);
+  --shadow-hard: 6px 6px 0 #11111b;
+  --border: 2px solid #11111b;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --font-body: "Poppins", system-ui, sans-serif;
+  --font-figure: "Agdasima", "Poppins", sans-serif;
+  --font-accent: "Source Serif 4", Georgia, serif;
+}
