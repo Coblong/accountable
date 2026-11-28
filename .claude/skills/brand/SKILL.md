@@ -1,11 +1,11 @@
 ---
 name: brand
-description: VOGO's (Vibe On Groove On) fonts, colours, surfaces, logo and tone for the VOGO CRM. Use for any UI work
+description: VOGO's (Vibe On Groove On) fonts, colours, surfaces, logo and tone for VOGO OS. Use for any UI work
 ---
 
 # Brand
 
-The VOGO CRM follows the Vibe On Groove On (VOGO) brand. VOGO's website is the source: `/Users/paulcobley/dev/vogo/vogo-web/styles/tokens.css`. VOGO's brand is bold and confident. For the CRM, which is used all day, keep it calm: mostly paper, white and ink, with colour used where it means something.
+VOGO OS follows the Vibe On Groove On (VOGO) brand. VOGO's website is the source: `/Users/paulcobley/dev/vogo/vogo-web/styles/tokens.css`. VOGO's brand is bold and confident. For the CRM, which is used all day, keep it calm: mostly paper, white and ink, with colour used where it means something.
 
 ## Fonts
 

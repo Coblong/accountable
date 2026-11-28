@@ -78,6 +78,6 @@ logs/
 *.log
 tmp/
 
-# VOGO CRM
+# VOGO OS
 backend/data/*.db
 frontend/dist/

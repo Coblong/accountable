@@ -1,4 +1,4 @@
-# Intent: the VOGO CRM MVP
+# Intent: the VOGO OS MVP
 
 ## Problem
 
@@ -6,7 +6,7 @@ A small business, Vibe On Groove On (VOGO), keeps track of its customers and sal
 
 ## Proposed outcome
 
-The VOGO CRM is a business management system: a sales CRM that will grow into a full Business OS, including ERP. This first version, the MVP, is a complete sales CRM for one person, running on their own computer. Think of it as a private Salesforce that does the everyday CRM essentials really well. It should feel sharp, modern and professional, and be a pleasure to use.
+VOGO OS is a business management system: a sales CRM that will grow into a full Business OS, including ERP. This first version, the MVP, is a complete sales CRM for one person, running on their own computer. Think of it as a private Salesforce that does the everyday CRM essentials really well. It should feel sharp, modern and professional, and be a pleasure to use.
 
 ### Five sections
 
@@ -38,7 +38,7 @@ Emails and websites are checked for a sensible format when they're given.
 
 ### Sample data
 
-The VOGO CRM comes with realistic, fictional sample data in VOGO's world, so every screen looks alive the first time it starts: around 15 organizations (mostly software start-ups, across several industries), around 40 contacts at every status (some of them founders with no company yet), around 30 deals at every stage with names like "MVP build" or "Fractional CTO retainer" (including deals won and lost over the past 12 months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due in the next week and some overdue.
+VOGO OS comes with realistic, fictional sample data in VOGO's world, so every screen looks alive the first time it starts: around 15 organizations (mostly software start-ups, across several industries), around 40 contacts at every status (some of them founders with no company yet), around 30 deals at every stage with names like "MVP build" or "Fractional CTO retainer" (including deals won and lost over the past 12 months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due in the next week and some overdue.
 
 ### Look and feel
 
@@ -46,7 +46,7 @@ The look follows VOGO's brand guidelines, which take priority over any general d
 
 ## Affected users and systems
 
-- One salesperson, using the VOGO CRM on their own computer every day. The rest of the sales team joins later.
+- One salesperson, using VOGO OS on their own computer every day. The rest of the sales team joins later.
 - No other systems are involved yet.
 
 ## Constraints
@@ -59,7 +59,7 @@ The look follows VOGO's brand guidelines, which take priority over any general d
 
 ## Success criteria
 
-1. Someone non-technical can start the VOGO CRM with the one documented command, open it in a browser and land on the dashboard, with sample data on every screen.
+1. Someone non-technical can start VOGO OS with the one documented command, open it in a browser and land on the dashboard, with sample data on every screen.
 2. Organizations, contacts (leads, qualified contacts and customers) and deals can each be added, found by searching, sorted, edited and deleted from their tables, and every change is still there after a refresh and after a restart. A contact or deal can be saved without an organization. Deleting asks first, says what will happen to linked records, and then does exactly that. The reset command brings back the sample data.
 3. Contacts can be filtered by status, and each record's page shows the records it's linked to.
 4. Dragging a deal to another column on the pipeline changes its stage and its probability of close, and the deals list shows both. Dragging it to Won or Lost sets its close date to today. A card dropped anywhere in a column, including higher or lower in its own column, stays there after a refresh. The board's and the columns' totals and expected revenue change as soon as the card moves, and Won and Lost deals aren't counted in the open totals. A deal added in a column starts at that stage, and late deals stand out.
@@ -71,5 +71,5 @@ The look follows VOGO's brand guidelines, which take priority over any general d
 ## Open questions
 
 - Sign-in, several people sharing the same data, and a record of who did what are for a later intent.
-- Making the VOGO CRM available to people beyond the computer it runs on is for later too.
+- Making VOGO OS available to people beyond the computer it runs on is for later too.
 - VOGO-specific changes to consider later: each deal is either a VibeOn fixed-price build or a GrooveOn ongoing retainer, which may need an offer type, recurring revenue for retainers, and dashboard figures split by offer. (Founders without a company are already handled in the MVP, since the organization is optional.)

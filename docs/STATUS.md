@@ -2,7 +2,7 @@
 
 The MVP in `docs/plan.md` is built and its automated tests pass. It isn't done until Paul has done the manual walk-through below (success criterion 8).
 
-## Running the VOGO CRM
+## Running VOGO OS
 
 You need two things installed:
 
@@ -91,6 +91,7 @@ These fill gaps the spec and plan left open:
 - 2026-11-28: Compared the app with mockup G at 1440 by 900 in Playwright. Two fixes: page headers now line up their buttons with the bottom of the title block, as in G, and pipeline rows are 55px tall, as in G, not 62px (the value and date had picked up the body's 1.45 line height). Everything else that differs is the sample data or a choice the spec makes. `npm test` passes: 60 Vitest, 91 pytest and 54 Playwright tests.
 - 2026-11-28: Reviewed the `mvp` branch against `main` with `docs/REVIEW.md` (see "Review of the `mvp` branch" above). Nothing Important. Fixed the five nits. `npm test` passes: 60 Vitest, 93 pytest and 55 Playwright tests.
 - 2026-11-28: Second review of the `mvp` branch (see "Second review" above). Nothing Important. Fixed the four findings: the API only answers `localhost` and `127.0.0.1`, a refused pipeline move no longer undoes a later one, and STG-4 and `plan.md` were brought up to date. `npm test` passes: 62 Vitest, 97 pytest and 56 Playwright tests.
+- 2026-11-28: Renamed the product from "VOGO CRM" to "VOGO OS" in the app (page title, sidebar logo label, API title) and in the docs. The mockups, the course material and the package names (`vogo-crm`) keep the old name.
 
 ## Manual walk-through (criterion 8)
 

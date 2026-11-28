@@ -33,7 +33,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
         yield
         engine.dispose()
 
-    app = FastAPI(title="VOGO CRM", lifespan=lifespan)
+    app = FastAPI(title="VOGO OS", lifespan=lifespan)
     app.state.engine = engine
     # Only answer requests addressed to this machine by name, so a web page that points
     # its own domain at 127.0.0.1 (DNS rebinding) can't read or change the data.

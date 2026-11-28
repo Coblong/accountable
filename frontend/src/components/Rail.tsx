@@ -17,7 +17,7 @@ export function Rail() {
   const today = useToday();
   return (
     <aside className="rail">
-      <NavLink to="/" className="rail-logo" aria-label="VOGO CRM, go to the dashboard">
+      <NavLink to="/" className="rail-logo" aria-label="VOGO OS, go to the dashboard">
         <img src={logo} alt="VO/GO" />
       </NavLink>
       <nav aria-label="Sections">

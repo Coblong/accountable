@@ -1,4 +1,4 @@
-# Spec: the VOGO CRM MVP
+# Spec: the VOGO OS MVP
 
 This spec turns `docs/intent.md` into requirements and a design that the MVP can be built and tested from. It follows the stack in `docs/TECH_STACK.md` and the brand skill in `.claude/skills/brand/SKILL.md`. Where the two disagree on the look, the brand wins.
 

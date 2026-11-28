@@ -1,4 +1,4 @@
-# Plan: building the VOGO CRM MVP
+# Plan: building the VOGO OS MVP
 
 This plan builds the MVP described in `docs/intent.md` and `docs/spec.md`, on the stack in `docs/TECH_STACK.md`. Requirement IDs such as `STG-2` and `PIP-7` point at the spec. Where the spec leaves something open, this plan makes the call and says so under "Decisions this plan makes", so the builder doesn't have to guess.
 

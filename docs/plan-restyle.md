@@ -1,4 +1,4 @@
-# Plan: restyling the VOGO CRM to mockup G
+# Plan: restyling VOGO OS to mockup G
 
 The MVP follows mockup C (Workbench). Paul found C a little cartoony and chose a calmer combination, **mockup G** (`docs/mockups/mockup-g-combined.html`, with its screenshot beside it). G takes its sidebar from mockup D, its dashboard from mockup F and its pipeline from mockup E.
 
