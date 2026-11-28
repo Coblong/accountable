@@ -28,6 +28,7 @@ import {
   moveCard,
   OPEN_STAGES,
   STAGES,
+  undoMove,
   type BoardFilter,
 } from "../../lib/pipeline";
 import { Column } from "./Column";
@@ -68,14 +69,24 @@ export function Board({ deals, today, usual, search, filter, onAdd }: Props) {
   const byId = useMemo(() => new Map(deals.map((d) => [d.id, d])), [deals]);
   const items = dragItems ?? visibleIds;
 
+  // Moves still waiting for the server. The board reloads only when none are left, so a
+  // reload can't undo a move that hasn't been saved yet.
+  const pendingMoves = useRef(0);
+
   const move = useMutation({
     mutationFn: ({ id, stage, index }: MoveArgs) => moveDealRequest(id, stage, index),
+    onMutate: () => {
+      pendingMoves.current += 1;
+    },
     onError: (_error, args) => {
-      // PIP-4: the card goes back and an error shows.
-      queryClient.setQueryData(keys.deals, args.previous);
+      // PIP-4: the card goes back and an error shows. Only this card: any move made since stays.
+      queryClient.setQueryData<Deal[]>(keys.deals, (current) => (current ? undoMove(current, args.previous, args.id) : args.previous));
       toast("Couldn't move the deal, so it's back where it was. Try again.", { error: true });
     },
-    onSettled: () => refreshAll(queryClient),
+    onSettled: () => {
+      pendingMoves.current -= 1;
+      if (pendingMoves.current === 0) void refreshAll(queryClient);
+    },
   });
 
   const sensors = useSensors(

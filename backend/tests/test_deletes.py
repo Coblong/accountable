@@ -96,7 +96,7 @@ def test_delete_that_fails_part_way_changes_nothing(client, engine, world, monke
 
     monkeypatch.setattr(deletes, "_delete_row", fail)
     before = count_activities(engine)
-    with TestClient(client.app, raise_server_exceptions=False) as failing:
+    with TestClient(client.app, raise_server_exceptions=False, base_url="http://localhost") as failing:
         assert failing.delete(f"/api/contacts/{world['ada']['id']}").status_code == 500
     assert count_activities(engine) == before
     deal = client.get(f"/api/deals/{world['deal']['id']}").json()

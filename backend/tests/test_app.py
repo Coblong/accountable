@@ -18,7 +18,7 @@ def test_first_start_creates_and_seeds(tmp_path):
     """DAT-2"""
     path = tmp_path / "fresh.db"
     assert not path.exists()
-    with TestClient(create_app(f"sqlite:///{path.as_posix()}")) as client:
+    with TestClient(create_app(f"sqlite:///{path.as_posix()}"), base_url="http://localhost") as client:
         assert path.exists()
         assert len(client.get("/api/organizations").json()) == 15
 
@@ -26,10 +26,10 @@ def test_first_start_creates_and_seeds(tmp_path):
 def test_restart_keeps_changes(tmp_path):
     """Stands in for 'still there after a restart'."""
     url = f"sqlite:///{(tmp_path / 'keep.db').as_posix()}"
-    with TestClient(create_app(url)) as client:
+    with TestClient(create_app(url), base_url="http://localhost") as client:
         org_id = client.post("/api/organizations", json={"name": "Kept Co"}).json()["id"]
         client.patch(f"/api/organizations/{org_id}", json={"industry": "Kept"})
-    with TestClient(create_app(url)) as client:
+    with TestClient(create_app(url), base_url="http://localhost") as client:
         org = client.get(f"/api/organizations/{org_id}").json()
         assert org["name"] == "Kept Co" and org["industry"] == "Kept"
         assert len(client.get("/api/organizations").json()) == 16
@@ -72,7 +72,7 @@ def test_reset_route_absent_without_test_mode(client):
 
 def test_reset_route_in_test_mode(tmp_path, monkeypatch):
     monkeypatch.setenv("VOGO_TEST_MODE", "1")
-    with TestClient(create_app(f"sqlite:///{(tmp_path / 'r.db').as_posix()}")) as client:
+    with TestClient(create_app(f"sqlite:///{(tmp_path / 'r.db').as_posix()}"), base_url="http://localhost") as client:
         client.post("/api/organizations", json={"name": "Temp"})
         assert client.post("/api/test/reset").status_code == 200
         names = [o["name"] for o in client.get("/api/organizations").json()]
@@ -100,3 +100,15 @@ def test_tests_never_use_vogo_db():
 def test_today_can_be_pinned(monkeypatch, pinned):
     monkeypatch.setenv("VOGO_TODAY", pinned)
     assert config.today().isoformat() == pinned
+
+
+@pytest.mark.parametrize("host", ["localhost", "localhost:8000", "127.0.0.1:8000"])
+def test_local_hosts_are_served(client, host):
+    assert client.get("/api/meta", headers={"Host": host}).status_code == 200
+
+
+def test_other_hosts_are_refused(client):
+    """A page on another site that points its own name at this machine (DNS rebinding)
+    can't read or change the data."""
+    assert client.get("/api/contacts", headers={"Host": "attacker.example:8000"}).status_code == 400
+    assert client.delete("/api/organizations/1", headers={"Host": "attacker.example"}).status_code == 400

@@ -2,6 +2,8 @@
 
 This plan builds the MVP described in `docs/intent.md` and `docs/spec.md`, on the stack in `docs/TECH_STACK.md`. Requirement IDs such as `STG-2` and `PIP-7` point at the spec. Where the spec leaves something open, this plan makes the call and says so under "Decisions this plan makes", so the builder doesn't have to guess.
 
+**The look has changed since this plan.** The MVP was first built to mockup C (Workbench), as this plan describes, and then restyled to mockup G. Where this plan talks about the look, `docs/plan-restyle.md` and Part 2 of `docs/spec.md` replace it. That covers arrow-shaped stage blocks (now `StageBars.tsx`), cyan share bars, the tilted drag card, the lime bar for this month and comparing screenshots with mockup C. What the app does is unchanged.
+
 The build follows the answers the spec assumes for its ten concerns. If Paul changes one, update the spec first, then the affected phase here.
 
 ## Files that change

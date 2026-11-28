@@ -8,6 +8,7 @@ import {
   groupByStage,
   matchesFilter,
   moveCard,
+  undoMove,
   USUAL_PROBABILITY,
 } from "./pipeline";
 
@@ -167,5 +168,37 @@ describe("fullIndexForDrop (PIP-7)", () => {
     expect(fullIndexForDrop([1, 2, 3], [1, 2, 3], 2)).toBe(2);
     expect(fullIndexForDrop([], [], 0)).toBe(0);
     expect(fullIndexForDrop([7, 8], [], 0)).toBe(0);
+  });
+});
+
+describe("undoMove (PIP-4)", () => {
+  it("puts back only the refused card, keeping a later move that's still waiting", () => {
+    const a = deal("proposal", 0, { id: 901, probability: 60, close_date: "2026-12-10" });
+    const p1 = deal("proposal", 1, { id: 902 });
+    const n1 = deal("negotiation", 0, { id: 903 });
+    const b = deal("new", 0, { id: 904 });
+    const q1 = deal("qualified", 0, { id: 905 });
+    const start = [a, p1, n1, b, q1];
+
+    const afterA = moveCard(start, a.id, "won", 0, TODAY);
+    const afterB = moveCard(afterA, b.id, "qualified", 1, TODAY);
+
+    // A's move fails while B's is still waiting.
+    const undone = undoMove(afterB, start, a.id);
+    const columns = groupByStage(undone);
+
+    expect(columns.proposal.map((d) => d.id)).toEqual([901, 902]);
+    expect(columns.proposal.map((d) => d.position)).toEqual([0, 1]);
+    expect(columns.won).toEqual([]);
+    expect(columns.qualified.map((d) => d.id)).toEqual([905, 904]);
+    expect(columns.new).toEqual([]);
+
+    const back = undone.find((d) => d.id === a.id)!;
+    expect(back).toMatchObject({ stage: "proposal", probability: 60, close_date: "2026-12-10", position: 0 });
+  });
+
+  it("leaves the board alone when the card isn't in the earlier list", () => {
+    const start = [deal("new", 0, { id: 950 })];
+    expect(undoMove(start, [], 950)).toBe(start);
   });
 });

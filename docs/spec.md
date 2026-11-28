@@ -75,7 +75,7 @@ All IDs are integers that the database assigns. Every record has `created_at` an
 - **STG-1** The usual probabilities are New 10, Qualified 25, Proposal 50, Negotiation 75, Won 100 and Lost 0. They live in one place in the backend, and the frontend gets them from the API.
 - **STG-2** When a deal's stage changes, by dragging or by editing, its probability becomes the new stage's usual probability. If the same edit also changes the probability by hand, the hand-set value wins.
 - **STG-3** Editing only the probability keeps the hand-set value, until the stage next changes.
-- **STG-4** When a deal moves to Won or Lost from any other stage, its close date becomes today. The user can still edit it afterwards. Moving from Won to Lost, or Lost to Won, sets it to today again.
+- **STG-4** When a deal moves to Won or Lost from any other stage, its close date becomes today. If the same edit also changes the close date by hand, the hand-set date wins, as with probability in STG-2. The user can still edit it afterwards. Moving from Won to Lost, or Lost to Won, sets it to today again.
 - **STG-5** When a deal moves from Won or Lost back to an open stage, its close date stays as it was.
 - **STG-6** Every stage change writes a `stage_change` activity on the deal, with the deal's main contact (if it has one) as its contact. Creating a deal doesn't write one.
 - **STG-7** A deal is **late** when its stage is open (New, Qualified, Proposal or Negotiation), it has a close date, and that date is before today.

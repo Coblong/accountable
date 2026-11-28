@@ -199,6 +199,47 @@ test("a move the server refuses goes back, with an error message (PIP-4)", async
   await page.unroute("**/api/deals/*/move");
 });
 
+test("a refused move puts back only its own card, not a later move still waiting (PIP-4)", async ({ page, request, allowConsole }) => {
+  allowConsole.push(/status of 500/);
+  const { byStage } = await deals(request);
+  const first = byStage("proposal")[0];
+  const second = byStage("new")[0];
+
+  let refuseFirst!: () => void;
+  let releaseSecond!: () => void;
+  const firstHeld = new Promise<void>((resolve) => (refuseFirst = resolve));
+  const secondHeld = new Promise<void>((resolve) => (releaseSecond = resolve));
+  await page.route("**/api/deals/*/move", async (route) => {
+    if (route.request().url().includes(`/deals/${first.id}/move`)) {
+      await firstHeld;
+      await route.fulfill({ status: 500, body: "{}", contentType: "application/json" });
+    } else {
+      await secondHeld;
+      await route.continue();
+    }
+  });
+
+  await dragCard(page, card(page, first.id), card(page, byStage("negotiation")[0].id));
+  await expect(column(page, "negotiation").locator(`[data-deal-id="${first.id}"]`)).toBeVisible();
+  await dragCard(page, card(page, second.id), card(page, byStage("qualified")[0].id));
+  await expect(column(page, "qualified").locator(`[data-deal-id="${second.id}"]`)).toBeVisible();
+
+  refuseFirst();
+  await expectToast(page, "Couldn't move the deal");
+  await expect(column(page, "proposal").locator(`[data-deal-id="${first.id}"]`)).toBeVisible();
+  // The second move is still waiting for the server, and stays where it was dropped.
+  await expect(column(page, "qualified").locator(`[data-deal-id="${second.id}"]`)).toBeVisible();
+
+  const response = waitForMove(page);
+  releaseSecond();
+  expect((await response).ok()).toBeTruthy();
+  await page.unroute("**/api/deals/*/move");
+
+  await page.reload();
+  await expect(column(page, "qualified").locator(`[data-deal-id="${second.id}"]`)).toBeVisible();
+  await expect(column(page, "proposal").locator(`[data-deal-id="${first.id}"]`)).toBeVisible();
+});
+
 test("a deal added from a column starts at that stage, at the top (PIP-5)", async ({ page }) => {
   await page.getByRole("button", { name: "Add deal to Qualified" }).click();
   const dialog = page.getByRole("dialog", { name: "Add deal" });

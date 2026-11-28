@@ -89,6 +89,21 @@ export function moveCard(
   });
 }
 
+/**
+ * Put back one card whose move the server refused (PIP-4), as it was in `previous`.
+ * Other moves made since, which may still be on their way to the server, stay as they are.
+ */
+export function undoMove(deals: Deal[], previous: Deal[], id: number): Deal[] {
+  const before = previous.find((d) => d.id === id);
+  if (!before) return deals;
+  const index = groupByStage(previous)[before.stage].findIndex((d) => d.id === id);
+  // moveCard renumbers both columns. The card's own fields come back from `previous`, so the
+  // date moveCard would use for a close date doesn't matter here.
+  return moveCard(deals, id, before.stage, index, "").map((d) =>
+    d.id === id ? { ...before, position: d.position } : d,
+  );
+}
+
 /** PIP-7: the search box and the All / Late / Closing this month buttons. */
 export function matchesFilter(deal: Deal, search: string, filter: BoardFilter, today: string): boolean {
   const query = search.trim().toLowerCase();

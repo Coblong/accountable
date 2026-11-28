@@ -32,7 +32,7 @@ def client(db_url):
     init_db(engine)
     engine.dispose()
     app = create_app(db_url)
-    with TestClient(app) as test_client:
+    with TestClient(app, base_url="http://localhost") as test_client:
         yield test_client
 
 
@@ -45,7 +45,7 @@ def engine(client):
 def seeded_client(db_url):
     """An app started on a database that doesn't exist yet, so it seeds itself."""
     app = create_app(db_url)
-    with TestClient(app) as test_client:
+    with TestClient(app, base_url="http://localhost") as test_client:
         yield test_client
 
 
