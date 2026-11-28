@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOGO CRM mockup E: Ledger Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Agdasima&family=Poppins:wght@400;700;800&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  /* Workbench's layout as a finance tool: an ink panel for the headline figures, tables, rows in place of cards. */
+  :root {
+    --ink: #11111b; --ink-2: #1d1d2a; --paper: #f5f2e8; --white: #fff;
+    --lime: #c9ff3d; --pink: #ee3fca; --cyan: #54d8ff; --coral: #ff624f;
+    --lime-text: #4a7a00; --cyan-text: #0b6e8c; --coral-text: #b52519;
+    --muted: #57566a; --line: #ebe7dc; --shadow: 6px 6px 0 #11111b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Poppins, sans-serif; font-size: 13px; color: var(--ink); background: #d8d4c8; }
+  .screen { width: 1440px; height: 900px; display: flex; background: var(--paper); overflow: hidden; margin-bottom: 24px; }
+  .num { font-family: Agdasima, sans-serif; letter-spacing: .02em; }
+  .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .serif { font-family: "Source Serif 4", serif; font-style: italic; font-weight: 400; }
+
+  aside { width: 88px; flex: none; background: var(--ink); color: var(--paper); padding: 22px 8px; display: flex; flex-direction: column; align-items: center; }
+  aside img { width: 54px; margin-bottom: 30px; }
+  aside nav { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  aside a { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 0 8px; border-radius: 4px; font-size: 10px; color: #cfccc2; }
+  aside a.active { background: var(--lime); color: var(--ink); font-weight: 700; }
+
+  main { flex: 1; display: flex; min-width: 0; }
+  .work { flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .head { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+  h1 { font-size: 22px; font-weight: 800; line-height: 1.1; }
+  .head .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 4px; background: var(--lime); font: 700 12px Poppins; color: var(--ink); }
+  .search { display: flex; align-items: center; gap: 8px; height: 34px; width: 230px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 4px; background: var(--white); color: var(--muted); }
+
+  .panel { background: var(--white); border-radius: 4px; padding: 16px 20px; }
+  .panel h2 { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }
+
+  .kband { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; background: var(--ink); color: var(--paper); border-radius: 4px; padding: 18px 0; }
+  .kband > div { padding: 0 22px; }
+  .kband > div + div { box-shadow: inset 1px 0 0 #2c2c3a; }
+  .kband .label { color: #b9b6ad; }
+  .kband .big { font-family: Agdasima; font-size: 38px; line-height: 1.1; margin-top: 4px; }
+  .kband .ctx { font-size: 12px; color: #b9b6ad; }
+  .kband .hi { color: var(--lime); }
+
+  .legend { display: flex; gap: 16px; font-size: 11px; font-weight: 400; color: var(--muted); }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+  .ln { display: inline-block; width: 16px; height: 2px; background: var(--cyan-text); vertical-align: 3px; margin-right: 6px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding: 0 0 6px; }
+  td { padding: 6px 0; border-top: 1px solid var(--line); }
+  td.n, th.n { text-align: right; }
+  td .num { font-size: 17px; }
+  td .barw { height: 6px; background: var(--paper); border-radius: 1px; width: 150px; margin-left: auto; }
+  td .barw i { display: block; height: 100%; background: var(--ink); border-radius: 1px; }
+  tr.closed td { background: #faf8f3; }
+  .mark { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 1px 6px; border-radius: 2px; }
+  .mark.won { background: var(--lime); } .mark.lost { background: var(--coral); }
+
+  .rail { width: 360px; flex: none; padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+  .rail .head { min-height: 40px; }
+  .rail .panel { padding: 4px 18px 8px; }
+  .rail .grp { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 8px; }
+  .fu { display: grid; grid-template-columns: 26px 1fr auto; padding: 9px 0; border-top: 1px solid var(--line); }
+  .box { width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 3px; margin-top: 2px; }
+  .fu .r, .act .r { font-size: 12px; color: var(--cyan-text); }
+  .fu .d { font-family: Agdasima; font-size: 15px; color: var(--muted); }
+  .fu .d.late { color: var(--coral-text); }
+  .act { display: grid; grid-template-columns: 26px 1fr auto; padding: 9px 0; border-top: 1px solid var(--line); }
+  .act svg { width: 14px; height: 14px; margin-top: 3px; color: var(--muted); }
+  .act .d { font-family: Agdasima; font-size: 14px; color: var(--muted); }
+
+  /* Pipeline */
+  .toolbar { display: flex; gap: 10px; align-items: center; }
+  .seg { display: flex; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; height: 34px; }
+  .seg span { padding: 0 12px; display: flex; align-items: center; font-weight: 700; font-size: 12px; background: var(--white); }
+  .seg span.on { background: var(--ink); color: var(--paper); }
+  .sumbar { display: grid; grid-template-columns: repeat(4, 1fr) .9fr .9fr; gap: 10px; }
+  .board { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr) .9fr .9fr; gap: 10px; min-height: 0; }
+  .col { background: var(--white); border-radius: 4px; display: flex; flex-direction: column; min-height: 0; }
+  .col.closed { background: #faf8f3; }
+  .ch { padding: 12px 12px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ch .nm { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .ch .cnt { font-family: Agdasima; font-size: 15px; color: var(--muted); }
+  .ch2 { padding: 0 12px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ch2 .num { font-size: 21px; }
+  .ch2 .exp { font-family: Agdasima; font-size: 14px; color: var(--muted); }
+  .list { display: flex; flex-direction: column; overflow: hidden; }
+  .row { padding: 9px 12px; display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; border-top: 1px solid var(--line); background: inherit; }
+  .row .nm { font-weight: 700; line-height: 1.35; }
+  .row .v { font-family: Agdasima; font-size: 16px; text-align: right; }
+  .row .who { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .dt { font-family: Agdasima; font-size: 14px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .row .dt.late { color: var(--coral-text); }
+  .row .p { font-family: Agdasima; font-size: 14px; color: var(--muted); }
+  .lost .row .nm, .lost .row .v { color: var(--muted); }
+  .row.drag { background: var(--white); box-shadow: var(--shadow); border-radius: 4px; border-top: 0; }
+  .slot { height: 48px; margin: 3px 6px; border-radius: 4px; outline: 2px dashed var(--cyan-text); outline-offset: -2px; background: #eef9fc; }
+  .addrow { display: flex; align-items: center; gap: 6px; padding: 9px 12px; font-weight: 700; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<section class="screen">
+  <aside><img src="vo-go-logo-paper.svg" alt="VO/GO"><nav id="nav1"></nav></aside>
+  <main>
+    <div class="work">
+      <div class="head">
+        <div><h1>Dashboard</h1><div class="sub">Friday 27 November</div></div>
+        <a class="btn">+ Add deal</a>
+      </div>
+      <div class="kband" id="kband"></div>
+      <div class="panel" style="flex:1;min-height:0">
+        <h2>Revenue won by month <span class="legend"><span><i class="sw" style="background:var(--ink)"></i>Revenue won</span><span><i class="ln"></i>3-month average</span></span></h2>
+        <div id="combo"></div>
+      </div>
+      <div class="panel">
+        <table id="stagetable"></table>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="head"><h1 style="font-size:16px">This week</h1></div>
+      <div class="panel" id="fups"></div>
+      <div class="panel" id="recent"></div>
+    </div>
+  </main>
+</section>
+
+<section class="screen">
+  <aside><img src="vo-go-logo-paper.svg" alt="VO/GO"><nav id="nav2"></nav></aside>
+  <main>
+    <div class="work">
+      <div class="head">
+        <div><h1>Pipeline</h1><div class="sub" id="psub"></div></div>
+        <div class="toolbar"><div class="search" id="psearch"></div><div class="seg"><span class="on">All</span><span>Late</span><span>Closing this month</span></div><a class="btn">+ Add deal</a></div>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+  </main>
+</section>
+
+<script src="data.js"></script>
+<script>
+  nav1.innerHTML = navHtml("Dashboard");
+  nav2.innerHTML = navHtml("Pipeline");
+
+  kband.innerHTML = [
+    ["Open pipeline", gbp(OPEN.value), `${OPEN.count} open deals, 3 late`],
+    ["Expected revenue", gbp(OPEN.expected), "Value times probability"],
+    ["Won this month", `<span class="hi">£24,000</span>`, "£288,000 in 12 months"],
+    ["Win rate", "72%", "Won of closed, 12 months"],
+  ].map(([l, v, c]) => `<div><div class="label">${l}</div><div class="big">${v}</div><div class="ctx">${c}</div></div>`).join("");
+
+  (function () {
+    const w = 900, h = 300, pl = 46, pr = 6, pt = 8, pb = 26, iw = w - pl - pr, ih = h - pt - pb, max = 60000;
+    const y = (v) => pt + ih - (ih * v) / max;
+    let s = "";
+    for (let t = 0; t <= max; t += 15000) {
+      s += `<line x1="${pl}" x2="${w - pr}" y1="${y(t)}" y2="${y(t)}" stroke="${t ? "#f0ede4" : "#d6d2c4"}"/><text x="${pl - 10}" y="${y(t) + 5}" text-anchor="end" font-family="Agdasima" font-size="14" fill="#57566a">${gbpK(t)}</text>`;
+    }
+    const gw = iw / 12, bw = 22;
+    const avg = MONTHS.map((m, i) => { const a = MONTHS.slice(Math.max(0, i - 2), i + 1); return sum(a, (x) => x.revenue) / a.length; });
+    MONTHS.forEach((m, i) => {
+      const cx = pl + gw * i + gw / 2;
+      s += `<rect x="${cx - bw / 2}" y="${y(m.revenue)}" width="${bw}" height="${pt + ih - y(m.revenue)}" fill="#11111b" opacity="${i === 11 ? 1 : 0.82}"/>`;
+      if (i === 11) s += `<text x="${cx}" y="${y(m.revenue) - 8}" text-anchor="middle" font-family="Agdasima" font-size="15" fill="#11111b">${gbpK(m.revenue)}</text>`;
+      s += `<text x="${cx}" y="${h - 6}" text-anchor="middle" font-family="Poppins" font-size="11" fill="${i === 11 ? "#11111b" : "#57566a"}" font-weight="${i === 11 ? 700 : 400}">${m.m}</text>`;
+    });
+    const pts = avg.map((v, i) => `${pl + gw * i + gw / 2},${y(v)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="#0b6e8c" stroke-width="2.5" stroke-linejoin="round"/>`;
+    combo.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${s}</svg>`;
+  })();
+
+  stagetable.innerHTML = `<tr><th>Pipeline by stage</th><th class="n">Deals</th><th class="n">Value</th><th class="n">Probability</th><th class="n">Expected</th><th class="n">Share of open value</th></tr>` +
+    STAGES.map((st) => {
+      const t = stageTotals(st.key);
+      const name = st.open ? `<span style="font-weight:700">${st.name}</span>` : `<span class="mark ${st.key}">${st.name}</span> <span style="color:var(--muted);font-size:11px">last 12 months</span>`;
+      return `<tr class="${st.open ? "" : "closed"}"><td>${name}</td><td class="n"><span class="num">${t.count}</span></td><td class="n"><span class="num">${gbp(t.value)}</span></td>
+        <td class="n"><span class="num" style="color:var(--muted)">${st.open ? st.prob + "%" : ""}</span></td><td class="n"><span class="num">${st.open ? gbp(t.expected) : ""}</span></td>
+        <td class="n">${st.open ? `<div class="barw"><i style="width:${(100 * t.value) / OPEN.value}%"></i></div>` : ""}</td></tr>`;
+    }).join("");
+
+  const fu = (f) => `<div class="fu"><span class="box"></span><div><div>${f.text}</div><div class="r">${f.rec}</div></div>
+    <div class="d ${f.overdue ? "late" : ""}">${f.date}</div></div>`;
+  fups.innerHTML = `<div class="grp"><span class="label" style="color:var(--coral-text)">Overdue · 3</span><span class="label">Follow-ups</span></div>
+    ${FOLLOWUPS.filter((f) => f.overdue).map(fu).join("")}
+    <div class="grp" style="border-top:1px solid var(--line)"><span class="label">Next 7 days · 4</span></div>
+    ${FOLLOWUPS.filter((f) => !f.overdue).slice(0, 3).map(fu).join("")}`;
+  recent.innerHTML = `<div class="grp"><span class="label">Recent activity</span><a class="label" style="color:var(--cyan-text)">See all</a></div>
+    ${RECENT.slice(0, 3).map((r) => `<div class="act">${ICONS[r.kind]}<div><div>${r.text}</div><div class="r">${r.rec}</div></div><span class="d">${r.date}</span></div>`).join("")}`;
+
+  psub.innerHTML = `<span class="num" style="font-size:17px;color:var(--ink)">${gbp(OPEN.value)}</span> open &nbsp;·&nbsp; <span class="num" style="font-size:17px;color:var(--ink)">${gbp(OPEN.expected)}</span> expected &nbsp;·&nbsp; ${OPEN.count} deals`;
+  psearch.innerHTML = `${ICONS.search}<span>Search deals</span>`;
+
+  board.innerHTML = STAGES.map((st) => {
+    const t = stageTotals(st.key);
+    const name = st.open ? `<span class="nm">${st.name}</span>` : `<span class="mark ${st.key}">${st.name}</span>`;
+    const head = `<div class="ch">${name}<span class="cnt">${t.count} deals${st.open ? ` · ${st.prob}%` : ""}</span></div>
+      <div class="ch2"><span class="num">${gbp(t.value)}</span><span class="exp">${st.open ? gbp(t.expected) + " exp." : ""}</span></div>`;
+    const rows = dealsAt(st.key).map((d) => `<div class="row">
+      <span class="nm">${d.name}</span><span class="v">${gbp(d.value)}</span>
+      <span class="who">${d.who}</span><span class="dt ${d.late ? "late" : ""}">${d.late ? "Late · " : ""}${d.close || "No date"}</span></div>`).join("");
+    return `<div class="col ${st.open ? "" : "closed"} ${st.key === "lost" ? "lost" : ""}" data-k="${st.key}">${head}
+      <div class="list">${rows}<div class="addrow">${ICONS.plus} Add deal</div></div></div>`;
+  }).join("");
+
+  // A row mid-drag inside Negotiation, being moved to the top.
+  const neg = board.querySelector('[data-k="negotiation"] .list');
+  const moving = neg.children[2];
+  const slot = document.createElement("div"); slot.className = "slot";
+  neg.insertBefore(slot, neg.children[0]);
+  neg.removeChild(moving);
+  neg.parentElement.style.position = "relative";
+  neg.parentElement.appendChild(moving);
+  moving.classList.add("drag");
+  Object.assign(moving.style, { position: "absolute", left: "14px", right: "-6px", top: slot.offsetTop + 12 + "px" });
+</script>
+</body>
+</html>

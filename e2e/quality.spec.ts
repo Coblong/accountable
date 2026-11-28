@@ -20,11 +20,16 @@ test("at 1280 by 800 nothing overlaps on the dashboard or the pipeline (QLT-2)",
   await page.goto("/");
   await expect(page.getByTestId("headline-open-figure")).toBeVisible();
   await noSidewaysScroll(page);
-  const work = await page.locator(".dash-work").boundingBox();
+  const chart = await page.locator(".chart-panel").boundingBox();
+  const stages = await page.locator(".stage-panel").boundingBox();
   const week = await page.locator(".this-week").boundingBox();
-  expect(work!.x + work!.width).toBeLessThanOrEqual(week!.x + 1);
-  expect(await overflowing(page, ".kstrip > div")).toEqual([]);
-  expect(await overflowing(page, ".flow .st")).toEqual([]);
+  expect(chart!.x + chart!.width).toBeLessThanOrEqual(week!.x);
+  expect(stages!.x + stages!.width).toBeLessThanOrEqual(week!.x);
+  expect(chart!.y + chart!.height).toBeLessThanOrEqual(stages!.y);
+  // This week scrolls inside the page rather than stretching it.
+  expect(week!.y + week!.height).toBeLessThanOrEqual(800);
+  expect(await overflowing(page, ".kpis > div")).toEqual([]);
+  expect(await overflowing(page, ".stage-row")).toEqual([]);
 
   await page.goto("/pipeline");
   await expect(page.getByTestId("deal-card").first()).toBeVisible();

@@ -1,4 +1,4 @@
-/* Design tokens from docs/spec.md. The only colours used in the app. */
+/* Design tokens from docs/spec.md (mockup G). The only colours used in the app. */
 :root {
   --ink: #11111b;
   --paper: #f5f2e8;
@@ -12,11 +12,13 @@
   --cyan-text: #0b6e8c;
   --coral-text: #b52519;
   --muted: #57566a;
-  --line: #e4e0d3;
+  --line: #ebe7dc;
+  --bar: #d9d5c8;
+  --nav-text: #cfccc2;
+  --ink-hover: #2a2a38;
   --radius: 4px;
-  --lime-tint: #e4f9a8;
-  --cyan-tint: #e9f9ff;
-  --closed: #ebe7da;
+  --cyan-tint: #eef9fc;
+  --closed: #faf8f3;
   --backdrop: rgb(17 17 27 / 50%);
   --shadow-hard: 6px 6px 0 #11111b;
   --border: 2px solid #11111b;

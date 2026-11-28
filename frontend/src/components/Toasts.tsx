@@ -13,7 +13,7 @@ const ToastContext = createContext<Notify>(() => {});
 
 let nextId = 1;
 
-/** Short messages, bottom right, for 4 seconds (FRM-4). Errors carry a coral tag. */
+/** Short messages, bottom right, for 4 seconds (FRM-4). Errors carry a small coral label. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -36,7 +36,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               if (!open) remove(toast.id);
             }}
           >
-            {toast.error && <span className="tag">Error</span>}
+            {toast.error && <span className="toast-tag">Error</span>}
             <Toast.Description>{toast.message}</Toast.Description>
           </Toast.Root>
         ))}

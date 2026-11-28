@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOGO CRM mockup G: Combined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Agdasima&family=Poppins:wght@400;700;800&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  /* D's sidebar, F's dashboard and E's pipeline. */
+  :root {
+    --ink: #11111b; --paper: #f5f2e8; --white: #fff;
+    --lime: #c9ff3d; --pink: #ee3fca; --cyan: #54d8ff; --coral: #ff624f;
+    --lime-text: #4a7a00; --cyan-text: #0b6e8c; --coral-text: #b52519;
+    --muted: #57566a; --line: #ebe7dc; --shadow: 6px 6px 0 #11111b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Poppins, sans-serif; font-size: 13px; color: var(--ink); background: #d8d4c8; }
+  .screen { width: 1440px; height: 900px; display: flex; background: var(--paper); overflow: hidden; margin-bottom: 24px; }
+  .num { font-family: Agdasima, sans-serif; letter-spacing: .02em; }
+  .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .serif { font-family: "Source Serif 4", serif; font-style: italic; font-weight: 400; }
+
+  /* Sidebar (D) */
+  aside { width: 200px; flex: none; background: var(--ink); color: var(--paper); padding: 24px 14px; display: flex; flex-direction: column; }
+  aside img { width: 70px; margin: 0 0 32px 10px; }
+  aside nav { display: flex; flex-direction: column; gap: 2px; }
+  aside a { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 10px; border-radius: 4px; font-size: 13px; color: #cfccc2; }
+  aside a svg { width: 17px; height: 17px; }
+  aside a.active { background: var(--lime); color: var(--ink); font-weight: 700; }
+  aside .foot { margin-top: auto; padding: 0 10px; font-size: 11px; color: #a9a7a0; }
+  aside .foot .num { display: block; font-size: 18px; color: var(--paper); }
+
+  /* Shared page parts */
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; }
+  h1 { font-size: 26px; font-weight: 800; line-height: 1.1; }
+  .head .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 4px; background: var(--ink); font: 700 12px Poppins; color: var(--paper); }
+  .search { display: flex; align-items: center; gap: 8px; height: 38px; width: 240px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 4px; background: var(--white); color: var(--muted); }
+  .panel { background: var(--white); border-radius: 4px; padding: 20px 22px; min-height: 0; }
+  .panel h2 { font-size: 14px; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+  .box { width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 3px; margin-top: 2px; }
+  .mark { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 1px 6px; border-radius: 2px; }
+  .mark.won { background: var(--lime); } .mark.lost { background: var(--coral); }
+
+  /* Dashboard (F) */
+  .dash { padding: 30px 36px; gap: 22px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .kpis .big { font-family: Agdasima; font-size: 46px; line-height: 1.05; margin-top: 6px; }
+  .kpis .ctx { font-size: 12px; color: var(--muted); }
+  .kpis .up { color: var(--lime-text); font-weight: 700; }
+  .grid { flex: 1; display: grid; grid-template-columns: 1fr 360px; grid-template-rows: 1fr auto; gap: 18px; min-height: 0; }
+  .grid > .chart { grid-column: 1; grid-row: 1; }
+  .grid > .stagep { grid-column: 1; grid-row: 2; }
+  .legend { display: flex; gap: 16px; font-size: 11px; font-weight: 400; color: var(--muted); }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+  .ln { display: inline-block; width: 16px; height: 0; border-top: 2px dashed var(--ink); vertical-align: 3px; margin-right: 6px; }
+  .srow { display: grid; grid-template-columns: 96px 1fr 90px 130px; align-items: center; gap: 14px; padding: 5px 0; }
+  .srow .nm { font-weight: 700; font-size: 12px; }
+  .srow .track { height: 12px; }
+  .srow .track i { display: block; height: 100%; border-radius: 2px; }
+  .srow .v { font-family: Agdasima; font-size: 18px; text-align: right; }
+  .srow .c { font-size: 11px; color: var(--muted); }
+  .srow.split { margin-top: 6px; padding-top: 11px; border-top: 1px solid var(--line); }
+  .week { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; overflow: hidden; }
+  .week .grp { margin: 6px 0 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  .fu { display: grid; grid-template-columns: 28px 1fr; padding: 10px 0; }
+  .fu + .fu { border-top: 1px solid var(--line); }
+  .fu .r { font-size: 12px; color: var(--cyan-text); }
+  .fu .d { font-family: Agdasima; font-size: 15px; color: var(--muted); margin-top: 2px; }
+  .fu .d.late { color: var(--coral-text); }
+
+  /* Pipeline (E) */
+  .pipe { padding: 30px 36px; gap: 20px; }
+  .toolbar { display: flex; gap: 10px; align-items: center; }
+  .seg { display: flex; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; height: 38px; }
+  .seg span { padding: 0 14px; display: flex; align-items: center; font-weight: 700; font-size: 12px; background: var(--white); }
+  .seg span.on { background: var(--ink); color: var(--paper); }
+  .board { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr) .9fr .9fr; gap: 10px; min-height: 0; }
+  .col { background: var(--white); border-radius: 4px; display: flex; flex-direction: column; min-height: 0; }
+  .col.closed { background: #faf8f3; }
+  .ch { padding: 12px 12px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ch .nm { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .ch .cnt { font-family: Agdasima; font-size: 15px; color: var(--muted); }
+  .ch2 { padding: 0 12px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .ch2 .num { font-size: 21px; }
+  .ch2 .exp { font-family: Agdasima; font-size: 14px; color: var(--muted); }
+  .list { display: flex; flex-direction: column; overflow: hidden; }
+  .row { padding: 9px 12px; display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; border-top: 1px solid var(--line); }
+  .row .nm { font-weight: 700; line-height: 1.35; }
+  .row .v { font-family: Agdasima; font-size: 16px; text-align: right; }
+  .row .who { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .dt { font-family: Agdasima; font-size: 14px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .row .dt.late { color: var(--coral-text); }
+  .lost .row .nm, .lost .row .v { color: var(--muted); }
+  .row.drag { background: var(--white); box-shadow: var(--shadow); border-radius: 4px; border-top: 0; }
+  .slot { height: 48px; margin: 3px 6px; border-radius: 4px; outline: 2px dashed var(--cyan-text); outline-offset: -2px; background: #eef9fc; }
+  .addrow { display: flex; align-items: center; gap: 6px; padding: 9px 12px; font-weight: 700; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<section class="screen">
+  <aside><img src="vo-go-logo-paper.svg" alt="VO/GO"><nav id="nav1"></nav><div class="foot">Today<span class="num">Fri 27 Nov 2026</span></div></aside>
+  <main class="dash">
+    <div class="head">
+      <div><h1>Dashboard</h1><div class="sub">The <span class="serif">week</span> at a glance</div></div>
+      <a class="btn">+ Add deal</a>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="panel chart">
+        <h2>Revenue won by month <span class="legend"><span><i class="sw" style="background:#d9d5c8"></i>Revenue won</span><span><i class="sw" style="background:var(--ink)"></i>This month</span><span><i class="ln"></i>3-month average</span></span></h2>
+        <div id="combo"></div>
+      </div>
+      <div class="panel week" id="week"></div>
+      <div class="panel stagep">
+        <h2>Pipeline by stage <span class="label">Value at each stage now</span></h2>
+        <div id="srows"></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section class="screen">
+  <aside><img src="vo-go-logo-paper.svg" alt="VO/GO"><nav id="nav2"></nav><div class="foot">Today<span class="num">Fri 27 Nov 2026</span></div></aside>
+  <main class="pipe">
+    <div class="head">
+      <div><h1>Pipeline</h1><div class="sub" id="psub"></div></div>
+      <div class="toolbar"><div class="search" id="psearch"></div><div class="seg"><span class="on">All</span><span>Late</span><span>Closing this month</span></div><a class="btn">+ Add deal</a></div>
+    </div>
+    <div class="board" id="board"></div>
+  </main>
+</section>
+
+<script src="data.js"></script>
+<script>
+  nav1.innerHTML = navHtml("Dashboard");
+  nav2.innerHTML = navHtml("Pipeline");
+
+  kpis.innerHTML = [
+    ["Open pipeline", gbp(OPEN.value), `${OPEN.count} open deals, 3 late`],
+    ["Expected revenue", gbp(OPEN.expected), "Value times probability"],
+    ["Won this month", "£24,000", `<span class="up">£288,000</span> in the last 12 months`],
+    ["Win rate", "72%", "Won of closed, last 12 months"],
+  ].map(([l, v, c]) => `<div><div class="label">${l}</div><div class="big">${v}</div><div class="ctx">${c}</div></div>`).join("");
+
+  (function () {
+    const w = 840, h = 300, pl = 46, pr = 6, pt = 8, pb = 26, iw = w - pl - pr, ih = h - pt - pb, max = 60000;
+    const y = (v) => pt + ih - (ih * v) / max;
+    let s = "";
+    for (let t = 0; t <= max; t += 15000) {
+      s += `<line x1="${pl}" x2="${w - pr}" y1="${y(t)}" y2="${y(t)}" stroke="${t ? "#f0ede4" : "#d6d2c4"}"/><text x="${pl - 10}" y="${y(t) + 5}" text-anchor="end" font-family="Agdasima" font-size="14" fill="#57566a">${gbpK(t)}</text>`;
+    }
+    const gw = iw / 12, bw = 26;
+    const avg = MONTHS.map((m, i) => { const a = MONTHS.slice(Math.max(0, i - 2), i + 1); return sum(a, (x) => x.revenue) / a.length; });
+    MONTHS.forEach((m, i) => {
+      const cx = pl + gw * i + gw / 2;
+      s += `<rect x="${cx - bw / 2}" y="${y(m.revenue)}" width="${bw}" height="${pt + ih - y(m.revenue)}" rx="2" fill="${i === 11 ? "#11111b" : "#d9d5c8"}"/>`;
+      s += `<text x="${cx}" y="${h - 6}" text-anchor="middle" font-family="Poppins" font-size="11" fill="${i === 11 ? "#11111b" : "#57566a"}" font-weight="${i === 11 ? 700 : 400}">${m.m}</text>`;
+    });
+    const pts = avg.map((v, i) => `${pl + gw * i + gw / 2},${y(v)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="#11111b" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>`;
+    combo.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${s}</svg>`;
+  })();
+
+  const maxStage = Math.max(...STAGES.map((s) => stageTotals(s.key).value));
+  srows.innerHTML = STAGES.map((st) => {
+    const t = stageTotals(st.key);
+    const fill = st.open ? "#11111b" : st.key === "won" ? "var(--lime)" : "var(--coral)";
+    return `<div class="srow ${st.key === "won" ? "split" : ""}"><span class="nm">${st.name}</span>
+      <div class="track"><i style="width:${(100 * t.value) / maxStage}%;background:${fill}"></i></div>
+      <span class="v">${gbp(t.value)}</span><span class="c">${t.count} deals${st.open ? ` · ${gbpK(t.expected)} exp.` : ", 12 months"}</span></div>`;
+  }).join("");
+
+  const fu = (f) => `<div class="fu"><span class="box"></span><div><div>${f.text}</div><div class="r">${f.rec}</div>
+    <div class="d ${f.overdue ? "late" : ""}">${f.overdue ? "Overdue · " : ""}${f.date}</div></div></div>`;
+  week.innerHTML = `<h2>This week <a class="label" style="color:var(--cyan-text)">Activity</a></h2>
+    <div class="grp"><span class="label" style="color:var(--coral-text)">Overdue</span><span class="num" style="font-size:15px;color:var(--coral-text)">3</span></div>
+    ${FOLLOWUPS.filter((f) => f.overdue).map(fu).join("")}
+    <div class="grp" style="margin-top:16px"><span class="label">Next 7 days</span><span class="num" style="font-size:15px;color:var(--muted)">4</span></div>
+    ${FOLLOWUPS.filter((f) => !f.overdue).slice(0, 3).map(fu).join("")}`;
+
+  psub.innerHTML = `<span class="num" style="font-size:18px;color:var(--ink)">${gbp(OPEN.value)}</span> open &nbsp;·&nbsp; <span class="num" style="font-size:18px;color:var(--ink)">${gbp(OPEN.expected)}</span> expected &nbsp;·&nbsp; ${OPEN.count} deals`;
+  psearch.innerHTML = `${ICONS.search}<span>Search deals</span>`;
+
+  board.innerHTML = STAGES.map((st) => {
+    const t = stageTotals(st.key);
+    const name = st.open ? `<span class="nm">${st.name}</span>` : `<span class="mark ${st.key}">${st.name}</span>`;
+    const head = `<div class="ch">${name}<span class="cnt">${t.count} deals${st.open ? ` · ${st.prob}%` : ""}</span></div>
+      <div class="ch2"><span class="num">${gbp(t.value)}</span><span class="exp">${st.open ? gbp(t.expected) + " exp." : ""}</span></div>`;
+    const rows = dealsAt(st.key).map((d) => `<div class="row">
+      <span class="nm">${d.name}</span><span class="v">${gbp(d.value)}</span>
+      <span class="who">${d.who}</span><span class="dt ${d.late ? "late" : ""}">${d.late ? "Late · " : ""}${d.close || "No date"}</span></div>`).join("");
+    return `<div class="col ${st.open ? "" : "closed"} ${st.key === "lost" ? "lost" : ""}" data-k="${st.key}">${head}
+      <div class="list">${rows}<div class="addrow">${ICONS.plus} Add deal</div></div></div>`;
+  }).join("");
+
+  // A row mid-drag inside Negotiation, being moved to the top.
+  const neg = board.querySelector('[data-k="negotiation"] .list');
+  const moving = neg.children[2];
+  const slot = document.createElement("div"); slot.className = "slot";
+  neg.insertBefore(slot, neg.children[0]);
+  neg.removeChild(moving);
+  neg.parentElement.style.position = "relative";
+  neg.parentElement.appendChild(moving);
+  moving.classList.add("drag");
+  Object.assign(moving.style, { position: "absolute", left: "14px", right: "-6px", top: slot.offsetTop + 12 + "px" });
+</script>
+</body>
+</html>

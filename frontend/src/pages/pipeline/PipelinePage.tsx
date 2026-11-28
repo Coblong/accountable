@@ -28,17 +28,22 @@ export function PipelinePage() {
   return (
     <div className="page page-full">
       <div className="page-head pipeline-head">
-        <div style={{ display: "flex", alignItems: "baseline" }}>
+        <div>
           <h1>Pipeline</h1>
-          <div className="totals" aria-label="Open deals">
-            <span className="label">Open</span>
-            <span className="figure" data-testid="board-value">
-              {deals.data ? formatMoney(totals.value) : ""}
-            </span>
-            <span className="label">Expected</span>
-            <span className="figure" data-testid="board-expected">
-              {deals.data ? formatMoney(totals.expected) : ""}
-            </span>
+          <div className="sub pipeline-sub" aria-label="Open deals">
+            {deals.data ? (
+              <>
+                <span className="figure" data-testid="board-value">
+                  {formatMoney(totals.value)}
+                </span>{" "}
+                open · <span className="figure" data-testid="board-expected">
+                  {formatMoney(totals.expected)}
+                </span>{" "}
+                expected · {totals.count} {totals.count === 1 ? "deal" : "deals"}
+              </>
+            ) : (
+              <Skeleton width={320} height={18} />
+            )}
           </div>
         </div>
         <BoardToolbar search={search} onSearch={setSearch} filter={filter} onFilter={setFilter} onAdd={() => setAdding("new")} />

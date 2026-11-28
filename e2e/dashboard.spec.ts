@@ -108,12 +108,19 @@ test("the chart has a bar for each month with revenue and a 12-point average lin
   await expect(chart.locator(".recharts-xAxis .recharts-cartesian-axis-tick")).toHaveCount(12);
   const withRevenue = data.revenue_by_month.filter((m) => m.revenue_pence > 0).length;
   await expect(chart.locator(".recharts-bar-rectangle path")).toHaveCount(withRevenue);
-  await expect(chart.locator(".recharts-line-curve")).toHaveCount(1);
-  await expect(chart.locator(".recharts-line-dots circle")).toHaveCount(12);
-  // The current month's bar is full lime, the others the pale tint.
-  const fills = await chart.locator(".recharts-bar-rectangle path").evaluateAll((els) => els.map((el) => el.getAttribute("fill")));
-  expect(fills.at(-1)).toBe("#c9ff3d");
-  expect(new Set(fills.slice(0, -1))).toEqual(new Set(["#e4f9a8"]));
+  // One dashed average line across all 12 months, with no dots until hovered.
+  const line = chart.locator(".recharts-line-curve");
+  await expect(line).toHaveCount(1);
+  await expect(line).toHaveAttribute("stroke-dasharray", "5 4");
+  expect((await line.getAttribute("d"))!.match(/[ML]/g)).toHaveLength(12);
+  await expect(chart.locator(".recharts-line-dots circle")).toHaveCount(0);
+  // The current month's bar is ink, the others warm grey, with no outlines.
+  const bars = chart.locator(".recharts-bar-rectangle path");
+  const fills = await bars.evaluateAll((els) => els.map((el) => el.getAttribute("fill")));
+  expect(fills.at(-1)).toBe("#11111b");
+  expect(new Set(fills.slice(0, -1))).toEqual(new Set(["#d9d5c8"]));
+  const strokes = await bars.evaluateAll((els) => els.map((el) => el.getAttribute("stroke")));
+  expect(strokes.every((s) => s === null || s === "none")).toBe(true);
 });
 
 test("six stage blocks show, and clicking one opens the pipeline (DSH-5)", async ({ page }) => {

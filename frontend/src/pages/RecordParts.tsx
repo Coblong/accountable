@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { Deal } from "../api/types";
-import { StagePill, Tag } from "../components/Pill";
+import { StagePill, Flag } from "../components/Pill";
 import { formatDate } from "../lib/dates";
 import { formatMoney } from "../lib/money";
 
@@ -30,10 +30,14 @@ export function DealList({ deals, today, empty, who }: { deals: Deal[]; today: s
             <div className="who">{who === "contact" ? (d.contact_name ?? "No contact") : (d.organization_name ?? "No organisation")}</div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            {d.late && <Tag>Late</Tag>}
             <StagePill stage={d.stage} />
             <span className="figure">{formatMoney(d.value_pence)}</span>
-            {d.close_date && <span className={`figure muted${d.late ? " late-text" : ""}`}>{formatDate(d.close_date, today)}</span>}
+            {d.close_date && (
+              <span className={`figure muted${d.late ? " late-text" : ""}`}>
+                {d.late && <Flag>Late</Flag>}
+                {formatDate(d.close_date, today)}
+              </span>
+            )}
           </div>
         </li>
       ))}

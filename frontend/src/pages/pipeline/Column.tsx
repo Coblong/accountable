@@ -12,7 +12,8 @@ interface Props {
   open: boolean;
   /** Totals cover every deal in the column, whatever the filter hides (PIP-7). */
   totals: Totals;
-  boardValue: number;
+  /** The stage's usual probability, shown in an open column's header. */
+  probability: number;
   cards: Deal[];
   today: string;
   onOpen: (deal: Deal) => void;
@@ -21,36 +22,31 @@ interface Props {
 
 export const columnDropId = (stage: Stage) => `column:${stage}`;
 
-export function Column({ stage, open, totals, boardValue, cards, today, onOpen, onAdd }: Props) {
+export function Column({ stage, open, totals, probability, cards, today, onOpen, onAdd }: Props) {
   const { setNodeRef } = useDroppable({ id: columnDropId(stage) });
   const label = STAGE_LABELS[stage];
-  const share = boardValue > 0 ? Math.round((totals.value / boardValue) * 100) : 0;
+  const noun = totals.count === 1 ? "deal" : "deals";
 
   return (
     <section className={`col${open ? "" : " closed"}`} aria-label={`${label} column`} data-testid={`column-${stage}`}>
       <header className="ch">
         <div className="row">
           {open ? <h2 className="nm">{label}</h2> : <h2 className={`pill ${stage === "won" ? "pill-lime" : "pill-coral"}`}>{label}</h2>}
-          <span className="cnt" data-testid="column-count" aria-label={`${totals.count} deals`}>
-            {totals.count}
+          <span className="meta">
+            <span data-testid="column-count">{totals.count}</span> {noun}
+            {open && ` · ${probability}%`}
           </span>
         </div>
-        <div className="val">
-          <span data-testid="column-value" style={{ fontSize: "inherit", color: "inherit" }}>
+        <div className="row vals">
+          <span className="val" data-testid="column-value">
             {formatMoney(totals.value)}
           </span>
           {open && (
-            <span>
-              {" "}
-              · <span data-testid="column-expected">{formatMoney(totals.expected)}</span> exp.
+            <span className="exp">
+              <span data-testid="column-expected">{formatMoney(totals.expected)}</span> exp.
             </span>
           )}
         </div>
-        {open && (
-          <div className="share" title={`${share}% of the open pipeline`}>
-            <i style={{ width: `${share}%` }} />
-          </div>
-        )}
       </header>
       <SortableContext id={stage} items={cards.map((d) => d.id)} strategy={verticalListSortingStrategy}>
         <div ref={setNodeRef} className="col-list" data-testid="column-cards">

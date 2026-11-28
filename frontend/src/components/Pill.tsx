@@ -22,6 +22,7 @@ export function StagePill({ stage }: { stage: Stage }) {
   return <span className={`pill ${cls}`}>{STAGE_LABELS[stage]}</span>;
 }
 
-export function Tag({ children }: { children: string }) {
-  return <span className="tag">{children}</span>;
+/** "Late" or "Overdue" in coral text. Before a date it ends with " · "; on its own, pass `alone`. */
+export function Flag({ children, alone }: { children: string; alone?: boolean }) {
+  return <span className="flag">{alone ? children : `${children} · `}</span>;
 }

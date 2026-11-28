@@ -20,4 +20,14 @@ When working on this project, keep VOGO in mind:
 - `docs/TECH_STACK.md`: the stack
 - `docs/STATUS.md`: what's done so far
 
+## Testing
+
+Run `npm test` from the repo root. It runs every suite in turn and exits non-zero if any of them fail:
+
+- `npm run test:unit`: frontend unit tests (Vitest)
+- `npm run test:api`: backend tests (pytest)
+- `npm run test:e2e`: end-to-end tests (Playwright). These start their own servers on ports 8001 and 5174. If a run fails with "already used", a server from an earlier run is still on one of those ports. Stop it and run the tests again.
+
+Run `npm test` before you call a piece of work finished, and make sure it passes.
+
 Update `docs/STATUS.md` when you finish a piece of work

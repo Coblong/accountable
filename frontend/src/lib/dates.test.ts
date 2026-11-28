@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dashboardSubtitleDate, followUpState, formatDate, inMonthOf, isLate, timelineDate } from "./dates";
+import { addDays, followUpState, formatDate, inMonthOf, isLate, sidebarDate, timelineDate } from "./dates";
 
 const TODAY = "2026-11-27";
 
@@ -78,7 +78,8 @@ describe("helpers", () => {
     expect(inMonthOf(null, TODAY)).toBe(false);
   });
 
-  it("writes the dashboard's date line", () => {
-    expect(dashboardSubtitleDate(TODAY)).toBe("Friday 27 November");
+  it("writes the sidebar's date", () => {
+    expect(sidebarDate(TODAY)).toBe("Fri 27 Nov 2026");
+    expect(sidebarDate("2027-01-04")).toBe("Mon 4 Jan 2027");
   });
 });

@@ -43,14 +43,19 @@ export async function columnIds(page: Page, stage: string): Promise<number[]> {
  * Drag with real pointer movement in small steps, which dnd-kit needs.
  * `where` picks the top or bottom edge of the target, or its middle.
  */
-export async function dragCard(page: Page, source: Locator, target: Locator, where: "top" | "middle" | "bottom" = "middle") {
+/**
+ * Drag `source` to a point on `target`: its top edge, middle or bottom edge, or the empty
+ * space just under it ("under"). Near the bottom edge is ambiguous when the dragged card is
+ * as tall as the target, because the target slides down to make room.
+ */
+export async function dragCard(page: Page, source: Locator, target: Locator, where: "top" | "middle" | "bottom" | "under" = "middle") {
   const from = await source.boundingBox();
   const to = await target.boundingBox();
   if (!from || !to) throw new Error("Can't see the card or the target");
   const startX = from.x + from.width / 2;
   const startY = from.y + from.height / 2;
   const endX = to.x + to.width / 2;
-  const endY = where === "top" ? to.y + 4 : where === "bottom" ? to.y + to.height - 4 : to.y + to.height / 2;
+  const endY = where === "top" ? to.y + 4 : where === "bottom" ? to.y + to.height - 4 : where === "under" ? to.y + to.height + 24 : to.y + to.height / 2;
 
   await page.mouse.move(startX, startY);
   await page.mouse.down();

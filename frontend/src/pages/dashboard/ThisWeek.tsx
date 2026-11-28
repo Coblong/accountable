@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { useUpdateActivity } from "../../api/queries";
 import type { Activity, Dashboard } from "../../api/types";
-import { Tag } from "../../components/Pill";
+import { Flag } from "../../components/Pill";
 import { KindIcon } from "../../components/Timeline";
 import { useToast } from "../../components/Toasts";
 import { formatDate, timelineDate } from "../../lib/dates";
@@ -60,14 +60,15 @@ export function ThisWeek({ data }: { data: Dashboard }) {
           <RecordRef activity={a} />
         </div>
         <div className={`d${isOverdue ? " late" : ""}`}>
-          {isOverdue && <Tag>Overdue</Tag>} {formatDate(a.follow_up_on, data.today)}
+          {isOverdue && <Flag>Overdue</Flag>}
+          {formatDate(a.follow_up_on, data.today)}
         </div>
       </div>
     </li>
   );
 
   return (
-    <aside className="this-week" aria-labelledby="this-week-title">
+    <section className="panel this-week" aria-labelledby="this-week-title">
       <h2 id="this-week-title">This week</h2>
 
       {overdue.length === 0 && upcoming.length === 0 ? (
@@ -100,7 +101,7 @@ export function ThisWeek({ data }: { data: Dashboard }) {
       )}
 
       <section aria-labelledby="recent-title" data-testid="recent-activity">
-        <div className="grp" style={{ marginTop: 22 }}>
+        <div className="grp" style={{ marginTop: 24 }}>
           <h3 className="label" id="recent-title">
             Recent activity
           </h3>
@@ -127,6 +128,6 @@ export function ThisWeek({ data }: { data: Dashboard }) {
           </ul>
         )}
       </section>
-    </aside>
+    </section>
   );
 }

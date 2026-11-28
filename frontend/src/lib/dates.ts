@@ -47,9 +47,9 @@ export function inMonthOf(iso: string | null, today: string): boolean {
   return iso !== null && iso.slice(0, 7) === today.slice(0, 7);
 }
 
-/** "Friday 27 November" */
-export function dashboardSubtitleDate(today: string): string {
-  return format(parseISO(today), "EEEE d MMMM");
+/** "Fri 27 Nov 2026", for the sidebar */
+export function sidebarDate(today: string): string {
+  return format(parseISO(today), "EEE d MMM yyyy");
 }
 
 /** "Dec" from "2025-12" */

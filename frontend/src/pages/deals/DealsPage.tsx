@@ -9,7 +9,7 @@ import { DeleteDealDialog } from "../../components/DeleteDialogs";
 import { EmptyState } from "../../components/EmptyState";
 import { LoadError } from "../../components/NotFound";
 import { PageHeader } from "../../components/PageHeader";
-import { StagePill, Tag } from "../../components/Pill";
+import { StagePill, Flag } from "../../components/Pill";
 import { TableSkeleton } from "../../components/Skeleton";
 import { DealForm } from "../../forms/DealForm";
 import { formatDate, isLate } from "../../lib/dates";
@@ -21,8 +21,10 @@ export function CloseDate({ deal, today }: { deal: Deal; today: string }) {
   const late = isLate(deal, today);
   return (
     <span className="close-cell">
-      {late && <Tag>Late</Tag>}
-      <span className={`figure${late ? " late-text" : ""}`}>{formatDate(deal.close_date, today)}</span>
+      <span className={`figure${late ? " late-text" : ""}`}>
+        {late && <Flag>Late</Flag>}
+        {formatDate(deal.close_date, today)}
+      </span>
     </span>
   );
 }

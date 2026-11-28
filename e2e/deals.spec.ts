@@ -72,7 +72,7 @@ test("add a deal with no organisation, find it, and sort by value and close date
   expect(cells[0]).not.toBe("");
 });
 
-test("late deals have the Late tag in the table (DEA-2)", async ({ page, request }) => {
+test("late deals show Late in the table (DEA-2)", async ({ page, request }) => {
   const deals = await apiGet<DealRow[]>(request, "/deals");
   const late = deals.filter((d) => d.late);
   expect(late).toHaveLength(3);

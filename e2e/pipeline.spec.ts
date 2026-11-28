@@ -62,12 +62,13 @@ test("six columns in order, each header matching its deals (PIP-1, PIP-2)", asyn
   await expect(page.getByTestId("board-expected")).toHaveText(money(sum(open, "expected_pence")));
 });
 
-test("late deals' cards have the Late tag (DEA-2)", async ({ page, request }) => {
+test("late deals' cards show Late in coral before the date (DEA-2)", async ({ page, request }) => {
   const { all } = await deals(request);
   const late = all.filter((d) => d.late);
   expect(late).toHaveLength(3);
-  for (const d of late) await expect(card(page, d.id).locator(".tag")).toHaveText("Late");
-  await expect(page.locator('[data-testid="deal-card"] .tag')).toHaveCount(3);
+  for (const d of late) await expect(card(page, d.id).locator(".flag")).toHaveText("Late ·");
+  await expect(page.locator('[data-testid="deal-card"] .flag')).toHaveCount(3);
+  await expect(card(page, late[0].id).locator(".flag")).toHaveCSS("color", "rgb(181, 37, 25)");
 });
 
 test("clicking a card without dragging opens the deal", async ({ page, request }) => {
@@ -242,7 +243,7 @@ test("a card dropped among hidden cards goes just below the visible card above i
   await expect(page.getByTestId("deal-card")).toHaveCount(3);
 
   const response = waitForMove(page);
-  await dragCard(page, card(page, lateQualified.id), card(page, lateProposal.id), "bottom");
+  await dragCard(page, card(page, lateQualified.id), card(page, lateProposal.id), "under");
   await response;
 
   await page.getByRole("group", { name: "Show deals" }).getByRole("button", { name: "All" }).click();

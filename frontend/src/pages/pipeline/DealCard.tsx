@@ -2,7 +2,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { KeyboardEvent } from "react";
 import type { Deal } from "../../api/types";
-import { STAGE_LABELS, Tag } from "../../components/Pill";
+import { STAGE_LABELS, Flag } from "../../components/Pill";
 import { formatDate, isLate } from "../../lib/dates";
 import { formatMoney } from "../../lib/money";
 
@@ -26,8 +26,8 @@ export function DealCardView({ deal, today, overlay, placeholder }: ViewProps) {
       <CardBody deal={deal} today={today} late={late} />
     </div>
   );
-  // dnd-kit measures the overlay's first element. Keep that one unrotated, so the tilt
-  // doesn't shift the measured box and send keyboard moves the wrong way.
+  // dnd-kit measures the overlay's first element. Keep a plain wrapper there, so any
+  // transform or shadow on the card itself never shifts the measured box (PIP-6).
   return overlay ? <div className="overlay-frame">{view}</div> : view;
 }
 
@@ -38,7 +38,8 @@ function CardBody({ deal, today, late }: { deal: Deal; today: string; late: bool
       <span className="v">{formatMoney(deal.value_pence)}</span>
       <span className="who">{deal.organization_name ?? deal.contact_name ?? "No organisation"}</span>
       <span className={`dt${late ? " late" : ""}`}>
-        {late && <Tag>Late</Tag>} {deal.close_date ? formatDate(deal.close_date, today) : "No date"}
+        {late && <Flag>Late</Flag>}
+        {deal.close_date ? formatDate(deal.close_date, today) : "No date"}
       </span>
     </>
   );

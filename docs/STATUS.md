@@ -70,6 +70,10 @@ These fill gaps the spec and plan left open:
 - 2026-11-27: Three mockups of the dashboard and pipeline in `docs/mockups/` (A Ledger, B Signal, C Workbench), each with a screenshot beside it. Paul chose C, Workbench, and `docs/spec.md` now follows it.
 - 2026-11-27: `docs/plan.md` written: the files that change, eight phases of work, the risks and the tests that prove each requirement.
 - 2026-11-27: The MVP built, phases 1 to 8 of `docs/plan.md`. 91 pytest, 60 Vitest and 49 Playwright tests pass. Waiting on Paul's manual walk-through.
+- 2026-11-28: Three more mockups in `docs/mockups/` that keep mockup C's layout but look more professional (D Studio, E Ledger Pro, F Paper), each with a screenshot beside it. The app hasn't been changed to match any of them yet.
+- 2026-11-28: Mockup G (`docs/mockups/mockup-g-combined.html`) combines D's sidebar, F's dashboard and E's pipeline, at Paul's request.
+- 2026-11-28: `docs/plan-restyle.md` written: how to restyle the app to mockup G, with three questions for Paul, the order of work, risks and the tests that change.
+- 2026-11-28: Compared the app with mockup G at 1440 by 900 in Playwright. Two fixes: page headers now line up their buttons with the bottom of the title block, as in G, and pipeline rows are 55px tall, as in G, not 62px (the value and date had picked up the body's 1.45 line height). Everything else that differs is the sample data or a choice the spec makes. `npm test` passes: 60 Vitest, 91 pytest and 54 Playwright tests.
 
 ## Manual walk-through (criterion 8)
 

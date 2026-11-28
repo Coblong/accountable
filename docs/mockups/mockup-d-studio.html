@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOGO CRM mockup D: Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Agdasima&family=Poppins:wght@400;700;800&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  /* Workbench's layout, made quieter: flat fills, no outlines on charts, dots in place of solid tags. */
+  :root {
+    --ink: #11111b; --paper: #f5f2e8; --white: #fff;
+    --lime: #c9ff3d; --pink: #ee3fca; --cyan: #54d8ff; --coral: #ff624f;
+    --lime-text: #4a7a00; --cyan-text: #0b6e8c; --coral-text: #b52519;
+    --muted: #57566a; --line: #ebe7dc; --shadow: 6px 6px 0 #11111b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Poppins, sans-serif; font-size: 13px; color: var(--ink); background: #d8d4c8; }
+  .screen { width: 1440px; height: 900px; display: flex; background: var(--paper); overflow: hidden; margin-bottom: 24px; }
+  .num { font-family: Agdasima, sans-serif; letter-spacing: .02em; }
+  .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .serif { font-family: "Source Serif 4", serif; font-style: italic; font-weight: 400; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; vertical-align: 1px; margin-right: 6px; }
+
+  aside { width: 200px; flex: none; background: var(--ink); color: var(--paper); padding: 24px 14px; display: flex; flex-direction: column; }
+  aside img { width: 70px; margin: 0 0 32px 10px; }
+  aside nav { display: flex; flex-direction: column; gap: 2px; }
+  aside a { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 10px; border-radius: 4px; font-size: 13px; color: #cfccc2; }
+  aside a svg { width: 17px; height: 17px; }
+  aside a.active { background: var(--lime); color: var(--ink); font-weight: 700; }
+  aside .foot { margin-top: auto; padding: 0 10px; font-size: 11px; color: #a9a7a0; }
+  aside .foot .num { display: block; font-size: 18px; color: var(--paper); }
+
+  main { flex: 1; display: flex; min-width: 0; }
+  .work { flex: 1; padding: 26px 30px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .head { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+  h1 { font-size: 24px; font-weight: 800; line-height: 1.1; }
+  .head .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 4px; background: var(--ink); font: 700 12px Poppins; color: var(--paper); }
+  .search { display: flex; align-items: center; gap: 8px; height: 36px; width: 240px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 4px; background: var(--white); color: var(--muted); }
+
+  .panel { background: var(--white); border-radius: 4px; padding: 18px 20px; }
+  .panel h2 { font-size: 13px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; }
+
+  .kstrip { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border-radius: 4px; }
+  .kstrip > div { padding: 16px 20px; }
+  .kstrip > div + div { box-shadow: inset 1px 0 0 var(--line); }
+  .kstrip .big { font-family: Agdasima; font-size: 34px; line-height: 1.1; margin-top: 4px; }
+  .kstrip .ctx { font-size: 12px; color: var(--muted); }
+  .kstrip .up { color: var(--lime-text); font-weight: 700; }
+
+  .legend { display: flex; gap: 16px; font-size: 11px; font-weight: 400; color: var(--muted); }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+  .ln { display: inline-block; width: 16px; height: 2px; background: var(--ink); vertical-align: 3px; margin-right: 6px; }
+
+  .stack { display: flex; height: 10px; border-radius: 2px; overflow: hidden; gap: 2px; margin-bottom: 14px; }
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr) 1px .8fr .8fr; gap: 0 18px; }
+  .stages .sep { background: var(--line); }
+  .stages .nm { font-size: 11px; color: var(--muted); display: flex; align-items: center; }
+  .stages .sq { width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; }
+  .stages .v { font-family: Agdasima; font-size: 24px; line-height: 1.2; }
+  .stages .c { font-size: 11px; color: var(--muted); }
+
+  .rail { width: 360px; flex: none; background: var(--white); padding: 26px 24px; display: flex; flex-direction: column; overflow: hidden; }
+  .rail h2 { font-size: 16px; font-weight: 800; line-height: 40px; }
+  .rail .grp { margin: 16px 0 2px; display: flex; justify-content: space-between; align-items: baseline; }
+  .fu { display: grid; grid-template-columns: 26px 1fr auto; gap: 0 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .box { width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 3px; margin-top: 2px; }
+  .fu .r, .act .r { font-size: 12px; color: var(--cyan-text); }
+  .fu .d { font-family: Agdasima; font-size: 15px; color: var(--muted); white-space: nowrap; }
+  .fu .d.late { color: var(--coral-text); }
+  .act { display: grid; grid-template-columns: 34px 1fr auto; gap: 0 4px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+  .act .ic { width: 26px; height: 26px; border-radius: 4px; background: var(--paper); display: grid; place-items: center; }
+  .act .ic svg { width: 14px; height: 14px; }
+  .act .d { font-family: Agdasima; font-size: 14px; color: var(--muted); }
+
+  /* Pipeline */
+  .toolbar { display: flex; gap: 10px; align-items: center; }
+  .seg { display: flex; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; height: 36px; }
+  .seg span { padding: 0 12px; display: flex; align-items: center; font-weight: 700; font-size: 12px; background: var(--white); }
+  .seg span.on { background: var(--ink); color: var(--paper); }
+  .totals { display: flex; gap: 8px 24px; align-items: baseline; margin-left: 26px; }
+  .totals .num { font-size: 22px; margin-left: 6px; }
+  .board { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr) .9fr .9fr; gap: 12px; min-height: 0; }
+  .col { border-radius: 4px; display: flex; flex-direction: column; min-height: 0; background: #ece8dd; }
+  .col.closed { background: #e4e0d4; }
+  .ch { padding: 14px 12px 12px; }
+  .ch .row { display: flex; justify-content: space-between; align-items: center; }
+  .ch .nm { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; display: flex; align-items: center; }
+  .ch .sq { width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; }
+  .ch .cnt { font-family: Agdasima; font-size: 16px; color: var(--muted); }
+  .ch .val { font-family: Agdasima; font-size: 21px; margin-top: 6px; }
+  .ch .val span { font-size: 14px; color: var(--muted); }
+  .share { height: 3px; background: #dcd8cc; border-radius: 2px; margin-top: 8px; }
+  .share i { display: block; height: 100%; background: var(--cyan-text); border-radius: 2px; }
+  .list { padding: 0 8px 8px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+  .card { background: var(--white); border-radius: 4px; padding: 10px 11px; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; }
+  .card .nm { font-weight: 700; line-height: 1.35; }
+  .card .v { font-family: Agdasima; font-size: 17px; text-align: right; }
+  .card .who { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .dt { font-family: Agdasima; font-size: 14px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .card .dt.late { color: var(--coral-text); }
+  .card.lost .nm, .card.lost .v { color: var(--muted); }
+  .card.drag { box-shadow: var(--shadow); }
+  .slot { height: 50px; border-radius: 4px; outline: 2px dashed var(--cyan-text); outline-offset: -2px; background: #eef9fc; }
+  .addrow { display: flex; align-items: center; gap: 6px; padding: 8px 10px; font-weight: 700; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="screen">
+  <aside><img src="vo-go-logo-paper.svg" alt="VO/GO"><nav id="nav1"></nav><div class="foot">Today<span class="num">Fri 27 Nov 2026</span></div></aside>
+  <main>
+    <div class="work">
+      <div class="head">
+        <div><h1>Dashboard</h1><div class="sub">The <span class="serif">week</span> at a glance</div></div>
+        <a class="btn">+ Add deal</a>
+      </div>
+      <div class="kstrip" id="kstrip"></div>
+      <div class="panel" style="flex:1;min-height:0">
+        <h2>Revenue won by month <span class="legend"><span><i class="sw" style="background:#dedacd"></i>Revenue won</span><span><i class="sw" style="background:var(--lime)"></i>This month</span><span><i class="ln"></i>3-month average</span></span></h2>
+        <div id="combo"></div>
+      </div>
+      <div class="panel">
+        <h2>Pipeline by stage <span class="label">Share of open value</span></h2>
+        <div class="stack" id="stack"></div>
+        <div class="stages" id="stages"></div>
+      </div>
+    </div>
+    <div class="rail"><h2>This week</h2><div id="rail"></div></div>
+  </main>
+</section>
+
+<section class="screen">
+  <aside><img src="vo-go-logo-paper.svg" alt="VO/GO"><nav id="nav2"></nav><div class="foot">Today<span class="num">Fri 27 Nov 2026</span></div></aside>
+  <main>
+    <div class="work">
+      <div class="head">
+        <div style="display:flex;align-items:baseline"><h1>Pipeline</h1><div class="totals" id="ptotals"></div></div>
+        <div class="toolbar"><div class="search" id="psearch"></div><div class="seg"><span class="on">All</span><span>Late</span><span>Closing this month</span></div><a class="btn">+ Add deal</a></div>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+  </main>
+</section>
+
+<script src="data.js"></script>
+<script>
+  nav1.innerHTML = navHtml("Dashboard");
+  nav2.innerHTML = navHtml("Pipeline");
+  const SHADES = ["#a9a7b4", "#7b7a8c", "#45445a", "#11111b"];
+
+  kstrip.innerHTML = [
+    ["Open pipeline", gbp(OPEN.value), `${OPEN.count} open deals, 3 late`],
+    ["Expected revenue", gbp(OPEN.expected), "Value times probability"],
+    ["Won this month", "£24,000", `<span class="up">£288,000</span> last 12 months`],
+    ["Win rate", "72%", "Won of closed, last 12 months"],
+  ].map(([l, v, c]) => `<div><div class="label">${l}</div><div class="big">${v}</div><div class="ctx">${c}</div></div>`).join("");
+
+  (function () {
+    const w = 900, h = 400, pl = 46, pr = 6, pt = 8, pb = 26, iw = w - pl - pr, ih = h - pt - pb, max = 60000;
+    const y = (v) => pt + ih - (ih * v) / max;
+    let s = "";
+    for (let t = 0; t <= max; t += 15000) {
+      s += `<line x1="${pl}" x2="${w - pr}" y1="${y(t)}" y2="${y(t)}" stroke="${t ? "#f0ede4" : "#d6d2c4"}"/><text x="${pl - 10}" y="${y(t) + 5}" text-anchor="end" font-family="Agdasima" font-size="14" fill="#57566a">${gbpK(t)}</text>`;
+    }
+    const gw = iw / 12, bw = 30;
+    const avg = MONTHS.map((m, i) => { const a = MONTHS.slice(Math.max(0, i - 2), i + 1); return sum(a, (x) => x.revenue) / a.length; });
+    MONTHS.forEach((m, i) => {
+      const cx = pl + gw * i + gw / 2;
+      s += `<rect x="${cx - bw / 2}" y="${y(m.revenue)}" width="${bw}" height="${pt + ih - y(m.revenue)}" rx="2" fill="${i === 11 ? "#c9ff3d" : "#dedacd"}"/>`;
+      s += `<text x="${cx}" y="${h - 6}" text-anchor="middle" font-family="Poppins" font-size="11" fill="${i === 11 ? "#11111b" : "#57566a"}" font-weight="${i === 11 ? 700 : 400}">${m.m}</text>`;
+    });
+    const pts = avg.map((v, i) => `${pl + gw * i + gw / 2},${y(v)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="#11111b" stroke-width="2" stroke-linejoin="round"/>`;
+    const last = avg.length - 1;
+    s += `<circle cx="${pl + gw * last + gw / 2}" cy="${y(avg[last])}" r="4" fill="#11111b"/>`;
+    combo.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${s}</svg>`;
+  })();
+
+  const open = STAGES.filter((s) => s.open);
+  stack.innerHTML = open.map((st, i) => `<i style="flex:${stageTotals(st.key).value};background:${SHADES[i]}"></i>`).join("");
+  stages.innerHTML = STAGES.map((st, i) => {
+    const t = stageTotals(st.key);
+    const colour = st.open ? SHADES[i] : st.key === "won" ? "var(--lime)" : "var(--coral)";
+    const cell = `<div><div class="nm"><i class="sq" style="background:${colour}"></i>${st.name}</div><div class="v">${gbp(t.value)}</div>
+      <div class="c">${t.count} deals${st.open ? ` · ${gbpK(t.expected)} exp.` : " in 12 months"}</div></div>`;
+    return (st.key === "won" ? '<div class="sep"></div>' : "") + cell;
+  }).join("");
+
+  const fu = (f) => `<div class="fu"><span class="box"></span><div><div>${f.text}</div><div class="r">${f.rec}</div></div>
+    <div class="d ${f.overdue ? "late" : ""}">${f.overdue ? '<i class="dot" style="background:var(--coral)"></i>' : ""}${f.date}</div></div>`;
+  rail.innerHTML = `<div class="grp"><span class="label" style="color:var(--coral-text)">Overdue</span><span class="num" style="font-size:15px;color:var(--coral-text)">3</span></div>
+    ${FOLLOWUPS.filter((f) => f.overdue).map(fu).join("")}
+    <div class="grp"><span class="label">Next 7 days</span><span class="num" style="font-size:15px;color:var(--muted)">4</span></div>
+    ${FOLLOWUPS.filter((f) => !f.overdue).slice(0, 3).map(fu).join("")}
+    <div class="grp" style="margin-top:22px"><span class="label">Recent activity</span><a class="label" style="color:var(--cyan-text)">See all</a></div>
+    ${RECENT.slice(0, 3).map((r) => `<div class="act"><span class="ic">${ICONS[r.kind]}</span><div><div>${r.text}</div><div class="r">${r.rec}</div></div><span class="d">${r.date}</span></div>`).join("")}`;
+
+  ptotals.innerHTML = `<span><span class="label">Open</span><span class="num">${gbp(OPEN.value)}</span></span><span><span class="label">Expected</span><span class="num">${gbp(OPEN.expected)}</span></span>`;
+  psearch.innerHTML = `${ICONS.search}<span>Search deals</span>`;
+
+  board.innerHTML = STAGES.map((st, i) => {
+    const t = stageTotals(st.key);
+    const colour = st.open ? SHADES[i] : st.key === "won" ? "var(--lime)" : "var(--coral)";
+    const head = `<div class="row"><span class="nm"><i class="sq" style="background:${colour}"></i>${st.name}</span><span class="cnt">${t.count}</span></div>
+      <div class="val">${gbp(t.value)}${st.open ? ` <span>· ${gbp(t.expected)} exp.</span>` : ""}</div>
+      ${st.open ? `<div class="share"><i style="width:${(100 * t.value) / OPEN.value}%"></i></div>` : ""}`;
+    const cards = dealsAt(st.key).map((d) => `<div class="card ${st.key === "lost" ? "lost" : ""}">
+      <span class="nm">${d.name}</span><span class="v">${gbp(d.value)}</span>
+      <span class="who">${d.who}</span><span class="dt ${d.late ? "late" : ""}">${d.late ? '<i class="dot" style="background:var(--coral)"></i>Late · ' : ""}${d.close || "No date"}</span></div>`).join("");
+    return `<div class="col ${st.open ? "" : "closed"}" data-k="${st.key}"><div class="ch">${head}</div>
+      <div class="list">${cards}<div class="addrow">${ICONS.plus} Add deal</div></div></div>`;
+  }).join("");
+  dragDemo(board);
+
+  // A card mid-drag inside Negotiation, being moved to the top. No tilt.
+  function dragDemo(board) {
+    const neg = board.querySelector('[data-k="negotiation"] .list');
+    const moving = neg.children[2];
+    const slot = document.createElement("div"); slot.className = "slot";
+    neg.insertBefore(slot, neg.children[0]);
+    neg.removeChild(moving);
+    neg.parentElement.style.position = "relative";
+    neg.parentElement.appendChild(moving);
+    moving.classList.add("drag");
+    Object.assign(moving.style, { position: "absolute", left: "16px", right: "-2px", top: slot.offsetTop + 12 + "px" });
+  }
+</script>
+</body>
+</html>

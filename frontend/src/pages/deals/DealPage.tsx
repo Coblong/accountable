@@ -8,7 +8,7 @@ import { DeleteDealDialog } from "../../components/DeleteDialogs";
 import { LogActivityForm } from "../../components/LogActivityForm";
 import { LoadError, NotFound } from "../../components/NotFound";
 import { PageHeader } from "../../components/PageHeader";
-import { StagePill, Tag } from "../../components/Pill";
+import { StagePill, Flag } from "../../components/Pill";
 import { RecordSkeleton } from "../../components/Skeleton";
 import { Timeline } from "../../components/Timeline";
 import { DealForm } from "../../forms/DealForm";
@@ -40,7 +40,7 @@ export function DealPage() {
         beside={
           <>
             <StagePill stage={deal.stage} />
-            {late && <Tag>Late</Tag>}
+            {late && <Flag alone>Late</Flag>}
           </>
         }
         sub={

@@ -8,7 +8,7 @@ import { ActivityEditForm } from "../forms/ActivityEditForm";
 import { followUpState, formatDate, timelineDate } from "../lib/dates";
 import { Button, IconButton } from "./Button";
 import { Dialog, DialogClose } from "./Dialog";
-import { Tag } from "./Pill";
+import { Flag } from "./Pill";
 import { useToast } from "./Toasts";
 
 const KIND_LABEL: Record<Kind, string> = { note: "Note", call: "Call", email: "Email", stage_change: "Stage change" };
@@ -84,8 +84,10 @@ export function Timeline({ entries, today, showDeal }: Props) {
                     <div className={`follow-up${a.follow_up_done ? " done" : ""}`}>
                       <FollowUpCheck activity={a} label={`Mark follow-up "${a.description}" done`} />
                       <span>Follow up</span>
-                      {state === "overdue" && <Tag>Overdue</Tag>}
-                      <span className={`figure${state === "overdue" ? " late-text" : ""}`}>{formatDate(a.follow_up_on, today)}</span>
+                      <span className={`figure${state === "overdue" ? " late-text" : ""}`}>
+                        {state === "overdue" && <Flag>Overdue</Flag>}
+                        {formatDate(a.follow_up_on, today)}
+                      </span>
                     </div>
                   )}
                 </div>

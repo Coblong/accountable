@@ -21,7 +21,6 @@ import type { Deal, Stage } from "../../api/types";
 import { STAGE_LABELS } from "../../components/Pill";
 import { useToast } from "../../components/Toasts";
 import {
-  boardTotals,
   columnTotals,
   fullIndexForDrop,
   groupByStage,
@@ -62,7 +61,6 @@ export function Board({ deals, today, usual, search, filter, onAdd }: Props) {
   const dragging = useRef(false);
 
   const columns = useMemo(() => groupByStage(deals), [deals]);
-  const board = useMemo(() => boardTotals(deals), [deals]);
   const visibleIds = useMemo(
     () => Object.fromEntries(STAGES.map((s) => [s, columns[s].filter((d) => matchesFilter(d, search, filter, today)).map((d) => d.id)])) as Items,
     [columns, search, filter, today],
@@ -205,7 +203,7 @@ export function Board({ deals, today, usual, search, filter, onAdd }: Props) {
             stage={stage}
             open={OPEN_STAGES.includes(stage)}
             totals={columnTotals(columns[stage])}
-            boardValue={board.value}
+            probability={usual[stage]}
             cards={items[stage].map((id) => byId.get(id)).filter((d): d is Deal => Boolean(d))}
             today={today}
             onOpen={openDeal}

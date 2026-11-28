@@ -3,10 +3,10 @@ import type { Dashboard } from "../../api/types";
 import { monthLabel, monthLongLabel } from "../../lib/dates";
 import { formatMoney, formatMoneyShort } from "../../lib/money";
 
+// The tokens' values: Recharts draws SVG attributes, which can't read CSS variables.
 const INK = "#11111b";
-const LIME = "#c9ff3d";
-const LIME_TINT = "#e4f9a8";
-const LINE = "#e4e0d3";
+const BAR = "#d9d5c8";
+const LINE = "#ebe7dc";
 const MUTED = "#57566a";
 
 interface Point {
@@ -70,6 +70,10 @@ export function RevenueChart({ months }: { months: Dashboard["revenue_by_month"]
             Revenue won
           </span>
           <span>
+            <i className="sw now" />
+            This month
+          </span>
+          <span>
             <i className="ln" />
             3-month average
           </span>
@@ -88,9 +92,9 @@ export function RevenueChart({ months }: { months: Dashboard["revenue_by_month"]
               tick={{ fontFamily: "Agdasima", fontSize: 14, fill: MUTED }}
             />
             <Tooltip content={<ChartTooltip />} cursor={{ fill: "#f5f2e8" }} isAnimationActive={false} />
-            <Bar dataKey="revenue" name="Revenue won" stroke={INK} strokeWidth={2} maxBarSize={36} isAnimationActive={false}>
+            <Bar dataKey="revenue" name="Revenue won" maxBarSize={26} radius={[2, 2, 0, 0]} isAnimationActive={false}>
               {data.map((point) => (
-                <Cell key={point.month} fill={point.current ? LIME : LIME_TINT} />
+                <Cell key={point.month} fill={point.current ? INK : BAR} />
               ))}
             </Bar>
             <Line
@@ -98,9 +102,10 @@ export function RevenueChart({ months }: { months: Dashboard["revenue_by_month"]
               name="3-month average"
               type="linear"
               stroke={INK}
-              strokeWidth={3}
-              dot={{ r: 3.5, fill: "#ffffff", stroke: INK, strokeWidth: 2 }}
-              activeDot={{ r: 5, fill: "#ffffff", stroke: INK, strokeWidth: 2 }}
+              strokeWidth={2}
+              strokeDasharray="5 4"
+              dot={false}
+              activeDot={{ r: 4, fill: INK, stroke: INK }}
               isAnimationActive={false}
             />
           </ComposedChart>

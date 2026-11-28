@@ -3,7 +3,7 @@ import { formatMoney, formatMoneyShort } from "../../lib/money";
 
 const money = (pence: number) => (pence >= 100_000_000 ? formatMoneyShort(pence) : formatMoney(pence));
 
-/** DSH-2 and DSH-4: one panel, four cells. */
+/** DSH-2 and DSH-4: four figures straight on the paper. */
 export function HeadlineFigures({ headline }: { headline: Dashboard["headline"] }) {
   const cells = [
     {
@@ -32,7 +32,7 @@ export function HeadlineFigures({ headline }: { headline: Dashboard["headline"] 
   ];
 
   return (
-    <section className="kstrip" aria-label="Headline figures">
+    <section className="kpis" aria-label="Headline figures">
       {cells.map((cell) => (
         <div key={cell.id} data-testid={`headline-${cell.id}`}>
           <div className="label">{cell.label}</div>

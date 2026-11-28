@@ -8,7 +8,7 @@
     "predev": "npm install && uv sync",
     "dev": "concurrently --names api,web --prefix-colors cyan,green --kill-others \"uv run uvicorn app.main:app --app-dir backend --port 8000 --reload --reload-dir backend/app\" \"npm run dev --workspace frontend\"",
     "seed": "uv run --directory backend python -m app.seed",
-    "test": "npm run test:unit && npm run test:api && npm run test:e2e",
+    "test": "concurrently --max-processes 1 --success all --names unit,api,e2e --prefix-colors blue,magenta,yellow \"npm:test:unit\" \"npm:test:api\" \"npm:test:e2e\"",
     "test:unit": "npm test --workspace frontend",
     "test:api": "uv run pytest",
     "test:e2e": "playwright test"

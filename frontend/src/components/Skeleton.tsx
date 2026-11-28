@@ -1,7 +1,14 @@
 import type { CSSProperties } from "react";
 
-export function Skeleton({ width = "100%", height = 16, style }: { width?: number | string; height?: number | string; style?: CSSProperties }) {
-  return <div className="skeleton" aria-hidden="true" style={{ width, height, ...style }} />;
+interface SkeletonProps {
+  width?: number | string;
+  height?: number | string;
+  className?: string;
+  style?: CSSProperties;
+}
+
+export function Skeleton({ width = "100%", height = 16, className, style }: SkeletonProps) {
+  return <div className={`skeleton${className ? ` ${className}` : ""}`} aria-hidden="true" style={{ width, height, ...style }} />;
 }
 
 /** Grey rows the shape of a table, for the first load. */
