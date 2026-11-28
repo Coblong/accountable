@@ -47,8 +47,10 @@ export const keys = {
 
 // Reads
 
+// Meta carries today's date, so it's checked every minute (and when the window gets focus).
+// Left open past midnight, the page picks up the new day instead of disagreeing with the server.
 export const useMeta = () =>
-  useQuery({ queryKey: keys.meta, queryFn: () => api<Meta>("/meta"), staleTime: Infinity });
+  useQuery({ queryKey: keys.meta, queryFn: () => api<Meta>("/meta"), staleTime: 60_000, refetchInterval: 60_000 });
 
 /** Today's date from the backend, which owns it (YYYY-MM-DD). */
 export function useToday(): string | undefined {

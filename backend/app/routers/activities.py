@@ -26,9 +26,13 @@ def create_activity(body: ActivityCreate, engine: Engine = Depends(get_engine), 
     stamp = now()
     with engine.begin() as conn:
         check_links(conn, data)
-        if data["deal_id"] is not None and data["contact_id"] is None:
-            # ACT-1: an activity on a deal also belongs to its main contact, fixed now (concern 5).
-            data["contact_id"] = get_row(conn, deals, data["deal_id"])["contact_id"]
+        if data["deal_id"] is not None:
+            # ACT-1: an activity on a deal also belongs to its main contact, fixed now (concern 5),
+            # and to no other contact.
+            main_contact = get_row(conn, deals, data["deal_id"])["contact_id"]
+            if data["contact_id"] is not None and data["contact_id"] != main_contact:
+                raise FieldError({"contact_id": "An activity on a deal goes to the deal's main contact"})
+            data["contact_id"] = main_contact
         activity_id = conn.execute(
             insert(activities).values(**data, created_at=stamp, updated_at=stamp)
         ).inserted_primary_key[0]

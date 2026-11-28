@@ -33,18 +33,24 @@ This deletes everything and loads the sample data again, with dates relative to 
 npm test
 ```
 
-This runs the Vitest, pytest and Playwright tests in turn and stops at the first failure. The Playwright tests start their own servers on ports 8001 and 5174, with their own database (`backend/data/vogo-e2e.db`), so they never touch your data and can run while `npm run dev` is open. They use the installed Google Chrome.
+This runs the Vitest, pytest and Playwright tests in turn. It runs all three even when one fails, and fails if any of them fails. The Playwright tests start their own servers on ports 8001 and 5174, with their own database (`backend/data/vogo-e2e.db`), so they never touch your data and can run while `npm run dev` is open. They use the installed Google Chrome.
 
 To run one kind: `npm run test:unit`, `npm run test:api` or `npm run test:e2e`.
 
 ## Checks
 
-- **Contrast (QLT-4).** Every text and background pair passes WCAG AA: ink on paper 16.7, ink on white 18.8, ink on lime 15.9, ink on cyan 11.3, ink on coral 6.4, muted on white 7.1, muted on paper 6.4, muted on the closed columns 5.8, cyan text on white 5.8, coral text on white 6.5, lime text on white 5.2. The exception is below.
-- **Screenshots.** The dashboard and pipeline at 1440 by 900 match mockup C, apart from the dashboard's search box and "Log activity" button, which the spec leaves out.
+- **Contrast (QLT-4).** Every text and background pair passes WCAG AA: ink on paper 16.7, ink on white 18.8, ink on lime 15.9, ink on cyan 11.3, ink on coral 6.4, muted on white 7.1, muted on paper 6.4, muted on the closed columns 5.8, cyan text on white 5.8, coral text on white 6.5, lime text on white 5.2. Lost rows on the board are full strength with their name and value in `--muted`, so they pass too.
+- **Screenshots.** The dashboard and pipeline at 1440 by 900 match mockup G. What still differs is the sample data or a choice the spec makes.
 
-## For Paul to decide
+## Review of the `mvp` branch (2026-11-28)
 
-- **Lost cards at 60% opacity.** The spec asks for this, but it brings their grey text to about 3:1, below AA. They show at full strength on hover. Raising it to 80% would pass.
+The branch was reviewed against `main` with `docs/REVIEW.md`, in three passes: bugs, security, and spec.md/plan.md. No finding was Important. The bugs and security passes found nothing. Another site open in the browser can't change data through the API, because the API refuses requests that aren't JSON. The spec pass found five nits, all now fixed:
+
+1. **Docs out of date after the restyle.** This file still said the screenshots matched mockup C and asked about 60% opacity on Lost cards, which the restyle had removed. This file and `plan.md` also said `npm test` stops at the first failure, but it runs every suite. Fixed in both files.
+2. **The Log activity form only checked fields when sent.** FRM-2 asks for errors when a field loses focus too, as the other forms do. It now does (`LogActivityForm.tsx`).
+3. **Recent activity showed a fixed 6 entries.** DSH-6 asks for as many as fit, and at least 4. The dashboard now measures the panel and shows as many as fit without scrolling, never fewer than 4 (`ThisWeek.tsx`). With the sample data, the 11 open follow-ups fill the panel first, so at 1440 by 900 it shows 4. A new end-to-end test checks that a taller window shows more.
+4. **The page's "today" never refreshed.** Left open past midnight, the page's Late flags disagreed with the server's. `/api/meta` is now fetched again every minute and when the window gets focus (`queries.ts`).
+5. **The API took an activity on a deal with any contact.** ACT-1 says it goes to the deal's main contact. The API now refuses another contact with a field error on `contact_id`. Two new pytest tests cover this (`routers/activities.py`).
 
 ## Decisions made while building
 
@@ -86,3 +92,4 @@ Start the app with `npm run dev` in a fresh state (`npm run seed` first if you'v
 5. Stop and restart `npm run dev`, and check your changes are still there. Then run `npm run seed` and check the sample data is back.
 
 The console should stay empty throughout.
+- 2026-11-28: Reviewed the `mvp` branch against `main` with `docs/REVIEW.md` (see "Review of the `mvp` branch" above). Nothing Important. Fixed the five nits. `npm test` passes: 60 Vitest, 93 pytest and 55 Playwright tests.

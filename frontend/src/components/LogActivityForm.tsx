@@ -51,7 +51,7 @@ export function LogActivityForm({ today, target }: Props) {
     reset,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<ActivityFormValues>({ resolver: zodResolver(activitySchema), mode: "onSubmit", defaultValues: defaults });
+  } = useForm<ActivityFormValues>({ resolver: zodResolver(activitySchema), mode: "onTouched", defaultValues: defaults });
 
   const onSubmit = handleSubmit(async (values) => {
     try {

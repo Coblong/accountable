@@ -17,6 +17,31 @@ def test_activity_on_deal_takes_main_contact(client, make):
     assert [a["id"] for a in timeline(client, "deals", deal["id"])] == [activity["id"]]
 
 
+def test_activity_on_deal_refuses_another_contact(client, make):
+    """ACT-1: an activity on a deal can only go to the deal's main contact."""
+    contact = make.contact()
+    other = make.contact("Other")
+    deal = make.deal(contact_id=contact["id"])
+    response = client.post(
+        "/api/activities", json={"kind": "note", "description": "Note", "deal_id": deal["id"], "contact_id": other["id"]}
+    )
+    assert response.status_code == 422
+    assert "contact_id" in response.json()["errors"]
+
+    same = make.activity("Note", kind="note", deal_id=deal["id"], contact_id=contact["id"])
+    assert same["contact"]["id"] == contact["id"]
+
+
+def test_activity_on_deal_with_no_main_contact_refuses_a_contact(client, make):
+    contact = make.contact()
+    deal = make.deal()
+    response = client.post(
+        "/api/activities", json={"kind": "note", "description": "Note", "deal_id": deal["id"], "contact_id": contact["id"]}
+    )
+    assert response.status_code == 422
+    assert "contact_id" in response.json()["errors"]
+
+
 def test_activity_on_contact_belongs_only_to_contact(client, make):
     contact = make.contact()
     activity = make.activity("Note", kind="note", contact_id=contact["id"])

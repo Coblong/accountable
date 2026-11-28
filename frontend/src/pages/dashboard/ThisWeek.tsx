@@ -1,6 +1,6 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { Check } from "lucide-react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useUpdateActivity } from "../../api/queries";
 import type { Activity, Dashboard } from "../../api/types";
@@ -9,7 +9,53 @@ import { KindIcon } from "../../components/Timeline";
 import { useToast } from "../../components/Toasts";
 import { formatDate, timelineDate } from "../../lib/dates";
 
-const RECENT_SHOWN = 6;
+/** DSH-6: at least this many recent entries, even when the panel has to scroll. */
+const RECENT_MIN = 4;
+
+/**
+ * How many recent entries fit in the panel without scrolling, never fewer than RECENT_MIN.
+ * It renders every entry, measures which ones end inside the panel, then shows only those,
+ * all before the browser paints. It measures again when the panel changes size.
+ */
+function useRecentThatFit(total: number, content: unknown) {
+  const panelRef = useRef<HTMLElement>(null);
+  const [measuring, setMeasuring] = useState(true);
+  const [shown, setShown] = useState(RECENT_MIN);
+
+  // Measure again when the panel's size changes (a resized window).
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || typeof ResizeObserver === "undefined") return;
+    let height = panel.clientHeight;
+    const observer = new ResizeObserver(() => {
+      if (panel.clientHeight !== height) {
+        height = panel.clientHeight;
+        setMeasuring(true);
+      }
+    });
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, []);
+
+  // Measure again when what's in the panel changes.
+  useLayoutEffect(() => setMeasuring(true), [total, content]);
+
+  useLayoutEffect(() => {
+    if (!measuring) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const bottom = panel.getBoundingClientRect().bottom - parseFloat(getComputedStyle(panel).paddingBottom || "0");
+    let fits = 0;
+    for (const item of panel.querySelectorAll<HTMLElement>("[data-recent]")) {
+      if (item.getBoundingClientRect().bottom > bottom) break;
+      fits += 1;
+    }
+    setShown(Math.max(RECENT_MIN, fits));
+    setMeasuring(false);
+  }, [measuring]);
+
+  return { panelRef, count: measuring ? total : Math.min(total, shown) };
+}
 
 /** The record an activity belongs to, linked: "MVP build · Quillstone" or "Priya Nair". */
 export function RecordRef({ activity }: { activity: Activity }) {
@@ -46,6 +92,7 @@ export function ThisWeek({ data }: { data: Dashboard }) {
 
   const overdue = data.follow_ups.overdue.filter((a) => !hidden.has(a.id));
   const upcoming = data.follow_ups.upcoming.filter((a) => !hidden.has(a.id));
+  const recent = useRecentThatFit(data.recent_activity.length, `${overdue.length}:${upcoming.length}:${data.recent_activity[0]?.id}`);
 
   const row = (a: Activity, isOverdue: boolean) => (
     <li className="fu" key={a.id} data-testid="follow-up">
@@ -68,7 +115,7 @@ export function ThisWeek({ data }: { data: Dashboard }) {
   );
 
   return (
-    <section className="panel this-week" aria-labelledby="this-week-title">
+    <section className="panel this-week" aria-labelledby="this-week-title" ref={recent.panelRef}>
       <h2 id="this-week-title">This week</h2>
 
       {overdue.length === 0 && upcoming.length === 0 ? (
@@ -113,8 +160,8 @@ export function ThisWeek({ data }: { data: Dashboard }) {
           <p className="nothing">Nothing logged yet.</p>
         ) : (
           <ul>
-            {data.recent_activity.slice(0, RECENT_SHOWN).map((a) => (
-              <li className="act" key={a.id}>
+            {data.recent_activity.slice(0, recent.count).map((a) => (
+              <li className="act" key={a.id} data-recent>
                 <KindIcon kind={a.kind} />
                 <div>
                   <div className="t">{a.description}</div>

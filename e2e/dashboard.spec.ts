@@ -141,3 +141,22 @@ test("See all lists the recent activity (DSH-6)", async ({ page, request }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Recent activity" })).toBeVisible();
   await expect(page.getByTestId("activity-row")).toHaveCount(Math.min(50, data.recent_activity.length));
 });
+
+test("recent activity shows as many entries as fit, and at least 4 (DSH-6)", async ({ page }) => {
+  const recent = page.getByTestId("recent-activity").locator("li");
+  const panel = page.locator(".this-week");
+
+  // At the usual size, the entries shown fit without scrolling the panel (or there are only 4).
+  await page.goto("/");
+  await expect(recent.first()).toBeVisible();
+  const usual = await recent.count();
+  expect(usual).toBeGreaterThanOrEqual(4);
+  if (usual > 4) {
+    expect(await panel.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+  }
+
+  // A taller window fits more of them. The sample follow-ups fill about 1,000px first.
+  await page.setViewportSize({ width: 1440, height: 2200 });
+  await expect.poll(() => recent.count()).toBeGreaterThan(usual);
+  expect(await panel.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+});

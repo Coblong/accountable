@@ -12,7 +12,7 @@ Everything is new except `.gitignore` and `docs/STATUS.md`. `README.md` stays as
 
 | File | What it holds |
 | --- | --- |
-| `package.json` | npm workspace with `frontend/`. Scripts: `predev` (`npm install` and `uv sync`, so a fresh clone needs one command), `dev` (backend and frontend together, using `concurrently`), `seed`, `test` (`test:unit`, `test:api`, `test:e2e` in turn, stopping at the first failure). Dev dependencies: `concurrently`, `@playwright/test`. |
+| `package.json` | npm workspace with `frontend/`. Scripts: `predev` (`npm install` and `uv sync`, so a fresh clone needs one command), `dev` (backend and frontend together, using `concurrently`), `seed`, `test` (`test:unit`, `test:api`, `test:e2e` in turn, failing if any of them fails). Dev dependencies: `concurrently`, `@playwright/test`. |
 | `package-lock.json` | Lock file |
 | `pyproject.toml`, `uv.lock` | Python 3.12 project, not a package. Dependencies: `fastapi`, `uvicorn[standard]`, `sqlalchemy`, `pydantic`, `email-validator`. Dev: `pytest`, `httpx`. pytest settings: `pythonpath = ["backend"]`, `testpaths = ["backend/tests"]`. |
 | `playwright.config.ts` | Chrome channel, viewport 1440 by 900, one worker, two `webServer` entries (test backend on port 8001 and test frontend on port 5174, with their own environment), `reuseExistingServer: false`. |
